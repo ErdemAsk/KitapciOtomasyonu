@@ -1,18 +1,25 @@
 ﻿USE KitapciDB;
 GO
 
--- Yayınevi ekle
-CREATE OR ALTER PROCEDURE sp_YayineviEkle
+CREATE PROCEDURE sp_Yayinevi_Select
+AS
+BEGIN
+    SELECT YayineviID AS 'ID',
+           YayineviAdi AS 'YAYINEVİ ADI'
+    FROM Yayinevleri;
+END;
+GO
+
+CREATE PROCEDURE sp_Yayinevi_Insert
     @YayineviAdi NVARCHAR(200)
 AS
 BEGIN
     INSERT INTO Yayinevleri (YayineviAdi)
     VALUES (@YayineviAdi);
-END
+END;
 GO
 
--- Yayınevi güncelle
-CREATE OR ALTER PROCEDURE sp_YayineviGuncelle
+CREATE PROCEDURE sp_Yayinevi_Update
     @YayineviID INT,
     @YayineviAdi NVARCHAR(200)
 AS
@@ -20,25 +27,14 @@ BEGIN
     UPDATE Yayinevleri
     SET YayineviAdi = @YayineviAdi
     WHERE YayineviID = @YayineviID;
-END
+END;
 GO
 
--- Yayınevi sil
-CREATE OR ALTER PROCEDURE sp_YayineviSil
+CREATE PROCEDURE sp_Yayinevi_Delete
     @YayineviID INT
 AS
 BEGIN
     DELETE FROM Yayinevleri
     WHERE YayineviID = @YayineviID;
-END
-GO
-
--- Yayınevlerini listele
-CREATE OR ALTER PROCEDURE sp_YayinevleriniListele
-AS
-BEGIN
-    SELECT YayineviID, YayineviAdi
-    FROM Yayinevleri
-    ORDER BY YayineviID;
-END
+END;
 GO

@@ -1,8 +1,19 @@
 ﻿USE KitapciDB;
 GO
 
--- Satış ekle
-CREATE OR ALTER PROCEDURE sp_SatisEkle
+CREATE PROCEDURE sp_Satis_Select
+AS
+BEGIN
+    SELECT SatisID AS 'ID',
+           MusteriID AS 'MÜŞTERİ ID',
+           KitapID AS 'KİTAP ID',
+           Adet AS 'ADET',
+           Tarih AS 'TARİH'
+    FROM Satislar;
+END;
+GO
+
+CREATE PROCEDURE sp_Satis_Insert
     @MusteriID INT,
     @KitapID INT,
     @Adet INT,
@@ -11,11 +22,10 @@ AS
 BEGIN
     INSERT INTO Satislar (MusteriID, KitapID, Adet, Tarih)
     VALUES (@MusteriID, @KitapID, @Adet, @Tarih);
-END
+END;
 GO
 
--- Satış güncelle
-CREATE OR ALTER PROCEDURE sp_SatisGuncelle
+CREATE PROCEDURE sp_Satis_Update
     @SatisID INT,
     @MusteriID INT,
     @KitapID INT,
@@ -29,25 +39,14 @@ BEGIN
         Adet = @Adet,
         Tarih = @Tarih
     WHERE SatisID = @SatisID;
-END
+END;
 GO
 
--- Satış sil
-CREATE OR ALTER PROCEDURE sp_SatisSil
+CREATE PROCEDURE sp_Satis_Delete
     @SatisID INT
 AS
 BEGIN
     DELETE FROM Satislar
     WHERE SatisID = @SatisID;
-END
-GO
-
--- Satışları listele
-CREATE OR ALTER PROCEDURE sp_SatislariListele
-AS
-BEGIN
-    SELECT SatisID, MusteriID, KitapID, Adet, Tarih
-    FROM Satislar
-    ORDER BY SatisID;
-END
+END;
 GO

@@ -1,19 +1,27 @@
 ﻿USE KitapciDB;
 GO
 
--- Yazar ekle
-CREATE OR ALTER PROCEDURE sp_YazarEkle
+CREATE PROCEDURE sp_Yazar_Select
+AS
+BEGIN
+    SELECT YazarID AS 'ID',
+           Ad AS 'AD',
+           Soyad AS 'SOYAD'
+    FROM Yazarlar;
+END;
+GO
+
+CREATE PROCEDURE sp_Yazar_Insert
     @Ad NVARCHAR(100),
     @Soyad NVARCHAR(100)
 AS
 BEGIN
     INSERT INTO Yazarlar (Ad, Soyad)
     VALUES (@Ad, @Soyad);
-END
+END;
 GO
 
--- Yazar güncelle
-CREATE OR ALTER PROCEDURE sp_YazarGuncelle
+CREATE PROCEDURE sp_Yazar_Update
     @YazarID INT,
     @Ad NVARCHAR(100),
     @Soyad NVARCHAR(100)
@@ -23,25 +31,14 @@ BEGIN
     SET Ad = @Ad,
         Soyad = @Soyad
     WHERE YazarID = @YazarID;
-END
+END;
 GO
 
--- Yazar sil
-CREATE OR ALTER PROCEDURE sp_YazarSil
+CREATE PROCEDURE sp_Yazar_Delete
     @YazarID INT
 AS
 BEGIN
     DELETE FROM Yazarlar
     WHERE YazarID = @YazarID;
-END
-GO
-
--- Yazarları listele
-CREATE OR ALTER PROCEDURE sp_YazarlariListele
-AS
-BEGIN
-    SELECT YazarID, Ad, Soyad
-    FROM Yazarlar
-    ORDER BY YazarID;
-END
+END;
 GO

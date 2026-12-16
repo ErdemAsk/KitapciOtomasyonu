@@ -1,18 +1,25 @@
 ﻿USE KitapciDB;
 GO
 
--- Kategori ekle
-CREATE OR ALTER PROCEDURE sp_KategoriEkle
+CREATE PROCEDURE sp_Kategori_Select
+AS
+BEGIN
+    SELECT KategoriID AS 'ID',
+           KategoriAdi AS 'KATEGORİ ADI'
+    FROM Kategoriler;
+END;
+GO
+
+CREATE PROCEDURE sp_Kategori_Insert
     @KategoriAdi NVARCHAR(100)
 AS
 BEGIN
     INSERT INTO Kategoriler (KategoriAdi)
     VALUES (@KategoriAdi);
-END
+END;
 GO
 
--- Kategori güncelle
-CREATE OR ALTER PROCEDURE sp_KategoriGuncelle
+CREATE PROCEDURE sp_Kategori_Update
     @KategoriID INT,
     @KategoriAdi NVARCHAR(100)
 AS
@@ -20,25 +27,14 @@ BEGIN
     UPDATE Kategoriler
     SET KategoriAdi = @KategoriAdi
     WHERE KategoriID = @KategoriID;
-END
+END;
 GO
 
--- Kategori sil
-CREATE OR ALTER PROCEDURE sp_KategoriSil
+CREATE PROCEDURE sp_Kategori_Delete
     @KategoriID INT
 AS
 BEGIN
     DELETE FROM Kategoriler
     WHERE KategoriID = @KategoriID;
-END
-GO
-
--- Kategorileri listele
-CREATE OR ALTER PROCEDURE sp_KategorileriListele
-AS
-BEGIN
-    SELECT KategoriID, KategoriAdi
-    FROM Kategoriler
-    ORDER BY KategoriID;
-END
+END;
 GO

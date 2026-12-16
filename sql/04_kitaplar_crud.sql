@@ -1,8 +1,21 @@
 ﻿USE KitapciDB;
 GO
 
--- Kitap ekle
-CREATE OR ALTER PROCEDURE sp_KitapEkle
+CREATE PROCEDURE sp_Kitap_Select
+AS
+BEGIN
+    SELECT KitapID AS 'ID',
+           KitapAdi AS 'KİTAP ADI',
+           Fiyat AS 'FİYAT',
+           StokAdedi AS 'STOK ADEDİ',
+           KategoriID AS 'KATEGORİ ID',
+           YazarID AS 'YAZAR ID',
+           YayineviID AS 'YAYINEVİ ID'
+    FROM Kitaplar;
+END;
+GO
+
+CREATE PROCEDURE sp_Kitap_Insert
     @KitapAdi NVARCHAR(200),
     @Fiyat DECIMAL(10, 2),
     @StokAdedi INT,
@@ -13,11 +26,10 @@ AS
 BEGIN
     INSERT INTO Kitaplar (KitapAdi, Fiyat, StokAdedi, KategoriID, YazarID, YayineviID)
     VALUES (@KitapAdi, @Fiyat, @StokAdedi, @KategoriID, @YazarID, @YayineviID);
-END
+END;
 GO
 
--- Kitap güncelle
-CREATE OR ALTER PROCEDURE sp_KitapGuncelle
+CREATE PROCEDURE sp_Kitap_Update
     @KitapID INT,
     @KitapAdi NVARCHAR(200),
     @Fiyat DECIMAL(10, 2),
@@ -35,25 +47,14 @@ BEGIN
         YazarID = @YazarID,
         YayineviID = @YayineviID
     WHERE KitapID = @KitapID;
-END
+END;
 GO
 
--- Kitap sil
-CREATE OR ALTER PROCEDURE sp_KitapSil
+CREATE PROCEDURE sp_Kitap_Delete
     @KitapID INT
 AS
 BEGIN
     DELETE FROM Kitaplar
     WHERE KitapID = @KitapID;
-END
-GO
-
--- Kitapları listele
-CREATE OR ALTER PROCEDURE sp_KitaplariListele
-AS
-BEGIN
-    SELECT KitapID, KitapAdi, Fiyat, StokAdedi, KategoriID, YazarID, YayineviID
-    FROM Kitaplar
-    ORDER BY KitapID;
-END
+END;
 GO

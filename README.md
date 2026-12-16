@@ -39,14 +39,14 @@ Kitapçı veritabanı projesi. Kitaplar, yazarlar, yayınevleri, kategoriler, m�
 
 Her tablo için ekle, güncelle, sil ve listele stored procedure'leri vardır.
 
-| Tablo | Ekle | Güncelle | Sil | Listele |
+| Tablo | Listele | Ekle | Güncelle | Sil |
 |---|---|---|---|---|
-| Kategoriler | sp_KategoriEkle | sp_KategoriGuncelle | sp_KategoriSil | sp_KategorileriListele |
-| Yazarlar | sp_YazarEkle | sp_YazarGuncelle | sp_YazarSil | sp_YazarlariListele |
-| Yayinevleri | sp_YayineviEkle | sp_YayineviGuncelle | sp_YayineviSil | sp_YayinevleriniListele |
-| Kitaplar | sp_KitapEkle | sp_KitapGuncelle | sp_KitapSil | sp_KitaplariListele |
-| Musteriler | sp_MusteriEkle | sp_MusteriGuncelle | sp_MusteriSil | sp_MusterileriListele |
-| Satislar | sp_SatisEkle | sp_SatisGuncelle | sp_SatisSil | sp_SatislariListele |
+| Kategoriler | sp_Kategori_Select | sp_Kategori_Insert | sp_Kategori_Update | sp_Kategori_Delete |
+| Yazarlar | sp_Yazar_Select | sp_Yazar_Insert | sp_Yazar_Update | sp_Yazar_Delete |
+| Yayinevleri | sp_Yayinevi_Select | sp_Yayinevi_Insert | sp_Yayinevi_Update | sp_Yayinevi_Delete |
+| Kitaplar | sp_Kitap_Select | sp_Kitap_Insert | sp_Kitap_Update | sp_Kitap_Delete |
+| Musteriler | sp_Musteri_Select | sp_Musteri_Insert | sp_Musteri_Update | sp_Musteri_Delete |
+| Satislar | sp_Satis_Select | sp_Satis_Insert | sp_Satis_Update | sp_Satis_Delete |
 
 ## Dosyalar
 

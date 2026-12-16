@@ -1,19 +1,27 @@
 ﻿USE KitapciDB;
 GO
 
--- Müşteri ekle
-CREATE OR ALTER PROCEDURE sp_MusteriEkle
+CREATE PROCEDURE sp_Musteri_Select
+AS
+BEGIN
+    SELECT MusteriID AS 'ID',
+           Ad AS 'AD',
+           Soyad AS 'SOYAD'
+    FROM Musteriler;
+END;
+GO
+
+CREATE PROCEDURE sp_Musteri_Insert
     @Ad NVARCHAR(100),
     @Soyad NVARCHAR(100)
 AS
 BEGIN
     INSERT INTO Musteriler (Ad, Soyad)
     VALUES (@Ad, @Soyad);
-END
+END;
 GO
 
--- Müşteri güncelle
-CREATE OR ALTER PROCEDURE sp_MusteriGuncelle
+CREATE PROCEDURE sp_Musteri_Update
     @MusteriID INT,
     @Ad NVARCHAR(100),
     @Soyad NVARCHAR(100)
@@ -23,25 +31,14 @@ BEGIN
     SET Ad = @Ad,
         Soyad = @Soyad
     WHERE MusteriID = @MusteriID;
-END
+END;
 GO
 
--- Müşteri sil
-CREATE OR ALTER PROCEDURE sp_MusteriSil
+CREATE PROCEDURE sp_Musteri_Delete
     @MusteriID INT
 AS
 BEGIN
     DELETE FROM Musteriler
     WHERE MusteriID = @MusteriID;
-END
-GO
-
--- Müşterileri listele
-CREATE OR ALTER PROCEDURE sp_MusterileriListele
-AS
-BEGIN
-    SELECT MusteriID, Ad, Soyad
-    FROM Musteriler
-    ORDER BY MusteriID;
-END
+END;
 GO
