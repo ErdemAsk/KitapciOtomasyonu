@@ -48,6 +48,18 @@ Her tablo için ekle, güncelle, sil ve listele stored procedure'leri vardır.
 | Musteriler | sp_Musteri_Select | sp_Musteri_Insert | sp_Musteri_Update | sp_Musteri_Delete |
 | Satislar | sp_Satis_Select | sp_Satis_Insert | sp_Satis_Update | sp_Satis_Delete |
 
+## Trigger ve Index
+
+- `trg_SatisEkle_StokDusur`: Satış eklendiğinde ilgili kitabın stok adedini satılan adet kadar düşürür.
+- `IX_Kitaplar_KitapAdi`, `IX_Musteriler_Ad`, `IX_Satislar_MusteriID`: Arama ve sorguları hızlandıran index'ler.
+
+## Özel Sorgular
+
+| Procedure | Açıklama |
+|---|---|
+| sp_EnPahaliKitabiGetir | En pahalı kitabı getirir |
+| sp_EnCokKitapAlanMusteriyiGetir | En çok kitap alan müşteriyi getirir |
+
 ## Dosyalar
 
 | Dosya | Açıklama |
@@ -55,6 +67,8 @@ Her tablo için ekle, güncelle, sil ve listele stored procedure'leri vardır.
 | `sql/tablolar_ve_veritabani.sql` | Veritabanını ve 6 tabloyu oluşturur |
 | `sql/ornek_veri.sql` | Tablolara örnek verileri ekler |
 | `sql/stored_procedures.sql` | CRUD stored procedure'leri |
+| `sql/trigger_index.sql` | Stok trigger'ı ve index'ler |
+| `sql/ozel_sorgular.sql` | En pahalı kitap ve en çok kitap alan müşteri sorguları |
 | `gorseller/kitapci_diyagram.png` | ER diyagramı |
 
 ## Kurulum
@@ -62,6 +76,8 @@ Her tablo için ekle, güncelle, sil ve listele stored procedure'leri vardır.
 1. `sql/tablolar_ve_veritabani.sql` dosyasını SQL Server'da çalıştırın. Böylece `KitapciDB` veritabanı ve tablolar oluşur.
 2. Ardından `sql/ornek_veri.sql` dosyasını çalıştırın. Örnek veriler tablolara eklenir.
 3. `sql/stored_procedures.sql` dosyasını çalıştırın. Stored procedure'ler oluşur.
+4. `sql/trigger_index.sql` dosyasını çalıştırın. Stok trigger'ı ve index'ler oluşur.
+5. `sql/ozel_sorgular.sql` dosyasını çalıştırın. Özel sorgu procedure'leri oluşur.
 
 ## Örnek Veriler
 
