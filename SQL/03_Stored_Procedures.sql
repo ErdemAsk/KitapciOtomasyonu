@@ -39,7 +39,6 @@ BEGIN
     WHERE KategoriID = @KategoriID;
 END;
 GO
-GO
 
 -- Yazarlar
 CREATE PROCEDURE sp_Yazar_Select
@@ -83,7 +82,6 @@ BEGIN
     WHERE YazarID = @YazarID;
 END;
 GO
-GO
 
 -- Yayinevleri
 CREATE PROCEDURE sp_Yayinevi_Select
@@ -122,7 +120,6 @@ BEGIN
     DELETE FROM Yayinevleri
     WHERE YayineviID = @YayineviID;
 END;
-GO
 GO
 
 -- Kitaplar
@@ -183,7 +180,6 @@ BEGIN
     WHERE KitapID = @KitapID;
 END;
 GO
-GO
 
 -- Musteriler
 CREATE PROCEDURE sp_Musteri_Select
@@ -226,7 +222,6 @@ BEGIN
     DELETE FROM Musteriler
     WHERE MusteriID = @MusteriID;
 END;
-GO
 GO
 
 -- Satislar
@@ -279,4 +274,31 @@ BEGIN
     WHERE SatisID = @SatisID;
 END;
 GO
+
+-- Özel Sorgular
+-- En pahalı kitabı getirir
+CREATE PROCEDURE sp_EnPahaliKitabiGetir
+AS
+BEGIN
+    SELECT TOP 1 KitapID AS 'ID',
+           KitapAdi AS 'KİTAP ADI',
+           Fiyat AS 'FİYAT'
+    FROM Kitaplar
+    ORDER BY Fiyat DESC, KitapID ASC;
+END;
+GO
+
+-- En çok kitap alan müşteriyi getirir
+CREATE PROCEDURE sp_EnCokKitapAlanMusteriyiGetir
+AS
+BEGIN
+    SELECT TOP 1 m.MusteriID AS 'ID',
+           m.Ad AS 'AD',
+           m.Soyad AS 'SOYAD',
+           SUM(s.Adet) AS 'TOPLAM ADET'
+    FROM Musteriler m
+    INNER JOIN Satislar s ON m.MusteriID = s.MusteriID
+    GROUP BY m.MusteriID, m.Ad, m.Soyad
+    ORDER BY SUM(s.Adet) DESC, m.MusteriID ASC;
+END;
 GO

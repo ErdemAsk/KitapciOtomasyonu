@@ -64,20 +64,18 @@ Her tablo için ekle, güncelle, sil ve listele stored procedure'leri vardır.
 
 | Dosya | Açıklama |
 |---|---|
-| `sql/tablolar_ve_veritabani.sql` | Veritabanını ve 6 tabloyu oluşturur |
-| `sql/ornek_veri.sql` | Tablolara örnek verileri ekler |
-| `sql/stored_procedures.sql` | CRUD stored procedure'leri |
-| `sql/trigger_index.sql` | Stok trigger'ı ve index'ler |
-| `sql/ozel_sorgular.sql` | En pahalı kitap ve en çok kitap alan müşteri sorguları |
+| `SQL/01_Veritabani_ve_Tablolar.sql` | Veritabanını ve 6 tabloyu oluşturur |
+| `SQL/02_Ornek_Veriler.sql` | Tablolara örnek verileri ekler |
+| `SQL/03_Stored_Procedures.sql` | CRUD ve özel sorgu stored procedure'leri |
+| `SQL/04_Trigger_ve_Index.sql` | Stok trigger'ı ve index'ler |
 | `gorseller/kitapci_diyagram.png` | ER diyagramı |
 
 ## Kurulum
 
-1. `sql/tablolar_ve_veritabani.sql` dosyasını SQL Server'da çalıştırın. Böylece `KitapciDB` veritabanı ve tablolar oluşur.
-2. Ardından `sql/ornek_veri.sql` dosyasını çalıştırın. Örnek veriler tablolara eklenir.
-3. `sql/stored_procedures.sql` dosyasını çalıştırın. Stored procedure'ler oluşur.
-4. `sql/trigger_index.sql` dosyasını çalıştırın. Stok trigger'ı ve index'ler oluşur.
-5. `sql/ozel_sorgular.sql` dosyasını çalıştırın. Özel sorgu procedure'leri oluşur.
+1. `SQL/01_Veritabani_ve_Tablolar.sql` dosyasını SQL Server'da çalıştırın. Böylece `KitapciDB` veritabanı ve tablolar oluşur.
+2. Ardından `SQL/02_Ornek_Veriler.sql` dosyasını çalıştırın. Örnek veriler tablolara eklenir.
+3. `SQL/03_Stored_Procedures.sql` dosyasını çalıştırın. CRUD ve özel sorgu procedure'leri oluşur.
+4. `SQL/04_Trigger_ve_Index.sql` dosyasını çalıştırın. Stok trigger'ı ve index'ler oluşur.
 
 ## Örnek Veriler
 
