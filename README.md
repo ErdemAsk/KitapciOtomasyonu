@@ -5,7 +5,7 @@
 
 ## Proje Hakkında
 
-Kitapçı veritabanı projesi. Kitaplar, yazarlar, yayınevleri, kategoriler, müşteriler ve satışlar olmak üzere 6 tablodan oluşur. Ekleme, güncelleme, silme ve listeleme işlemleri stored procedure'ler ile yapılır.
+Kitapçı veritabanı projesi. Kitaplar, yazarlar, yayınevleri, kategoriler, müşteriler ve satışlar olmak üzere 6 tablodan oluşur. Ekleme, güncelleme, silme ve listeleme işlemleri stored procedure'ler ile yapılır. Projenin masaüstü arayüzü C# WinForms ile `KitapciOtomasyon` klasöründe hazırlanmıştır.
 
 ## Tablolar
 
@@ -34,6 +34,9 @@ Kitapçı veritabanı projesi. Kitaplar, yazarlar, yayınevleri, kategoriler, m�
 
 - Microsoft SQL Server
 - SQL Server Management Studio (SSMS)
+- C# (.NET Framework 4.7.2)
+- Windows Forms
+- ADO.NET (System.Data.SqlClient)
 
 ## Stored Procedure'ler (CRUD)
 
@@ -60,6 +63,49 @@ Her tablo için ekle, güncelle, sil ve listele stored procedure'leri vardır.
 | sp_EnPahaliKitabiGetir | En pahalı kitabı getirir |
 | sp_EnCokKitapAlanMusteriyiGetir | En çok kitap alan müşteriyi getirir |
 
+## C# WinForms Uygulaması
+
+Masaüstü otomasyonu `KitapciOtomasyon` klasöründedir. Visual Studio'da `KitapciOtomasyon/KitapciOtomasyon.sln` dosyası açılarak çalıştırılır.
+
+- Veritabanı bağlantı cümlesi `App.config` dosyasında tutulur.
+- `DbHelper.cs` içindeki komutlar `CommandType.StoredProcedure` ile çalıştırılır. Uygulamada elle SQL sorgusu yazılmamıştır.
+- Ana ekrandan Kategoriler, Yazarlar, Yayınevleri, Kitaplar, Müşteriler, Satışlar ve Raporlar ekranlarına geçilir.
+- Tablo ekranlarında listeleme, ekleme, güncelleme, silme ve formu temizleme işlemleri vardır. Kayıt seçilince bilgileri alttaki alanlara gelir.
+- Raporlar ekranında en pahalı kitap ve en çok kitap alan müşteri stored procedure'ler ile getirilir.
+- Satış ekleme ve kitap stok düşürme işlemi `trg_SatisEkle_StokDusur` trigger'ı ile birlikte çalışır.
+
+### Ana Ekran
+
+![Ana Ekran](gorseller/uygulama_ana_ekran.png)
+
+### Kategoriler
+
+![Kategoriler](gorseller/uygulama_kategoriler.png)
+
+### Yazarlar
+
+![Yazarlar](gorseller/uygulama_yazarlar.png)
+
+### Yayınevleri
+
+![Yayınevleri](gorseller/uygulama_yayinevleri.png)
+
+### Kitaplar
+
+![Kitaplar](gorseller/uygulama_kitaplar.png)
+
+### Müşteriler
+
+![Müşteriler](gorseller/uygulama_musteriler.png)
+
+### Satışlar
+
+![Satışlar](gorseller/uygulama_satislar.png)
+
+### Raporlar
+
+![Raporlar](gorseller/uygulama_raporlar.png)
+
 ## Dosyalar
 
 | Dosya | Açıklama |
@@ -68,7 +114,9 @@ Her tablo için ekle, güncelle, sil ve listele stored procedure'leri vardır.
 | `SQL/02_Ornek_Veriler.sql` | Tablolara örnek verileri ekler |
 | `SQL/03_Stored_Procedures.sql` | CRUD ve özel sorgu stored procedure'leri |
 | `SQL/04_Trigger_ve_Index.sql` | Stok trigger'ı ve index'ler |
+| `KitapciOtomasyon/` | C# WinForms otomasyonu (formlar, `DbHelper.cs`, `App.config`) |
 | `gorseller/kitapci_diyagram.png` | ER diyagramı |
+| `gorseller/uygulama_*.png` | Uygulama ekran görüntüleri |
 
 ## Kurulum
 
@@ -76,6 +124,7 @@ Her tablo için ekle, güncelle, sil ve listele stored procedure'leri vardır.
 2. Ardından `SQL/02_Ornek_Veriler.sql` dosyasını çalıştırın. Örnek veriler tablolara eklenir.
 3. `SQL/03_Stored_Procedures.sql` dosyasını çalıştırın. CRUD ve özel sorgu procedure'leri oluşur.
 4. `SQL/04_Trigger_ve_Index.sql` dosyasını çalıştırın. Stok trigger'ı ve index'ler oluşur.
+5. `KitapciOtomasyon/KitapciOtomasyon.sln` dosyasını Visual Studio ile açıp çalıştırın. Bağlantı cümlesi `KitapciOtomasyon/App.config` içindedir; SQL Server adınız farklıysa `Data Source` kısmını değiştirin.
 
 ## Örnek Veriler
 

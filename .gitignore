@@ -1,0 +1,10 @@
+# C# derleme çıktıları
+KitapciOtomasyon/bin/
+KitapciOtomasyon/obj/
+.vs/
+*.user
+*.suo
+
+# Geçici dosyalar
+*.bak
+*.tmp
