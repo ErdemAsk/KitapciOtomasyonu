@@ -7,6 +7,11 @@
 
 Kitapçı veritabanı projesi. Kitaplar, yazarlar, yayınevleri, kategoriler, müşteriler ve satışlar olmak üzere 6 tablodan oluşur. Ekleme, güncelleme, silme ve listeleme işlemleri stored procedure'ler ile yapılır. Projenin masaüstü arayüzü C# WinForms ile `KitapciOtomasyon` klasöründe hazırlanmıştır.
 
+| Bölüm | Klasör | Açıklama |
+|---|---|---|
+| Veritabanı | `SQL/` | Tablolar, örnek veriler, stored procedure'ler, trigger ve index'ler |
+| Masaüstü uygulaması | `KitapciOtomasyon/` | C# WinForms arayüzü (sadece stored procedure çağırır) |
+
 ## Tablolar
 
 | Tablo | Sütunlar |

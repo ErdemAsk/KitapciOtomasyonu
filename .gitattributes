@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# GitHub dil istatistiklerinde C# kaynak dosyalari C# olarak gorunsun
+*.cs linguist-language=C#
