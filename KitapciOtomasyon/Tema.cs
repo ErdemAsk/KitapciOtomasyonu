@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace KitapciOtomasyon
@@ -43,6 +44,7 @@ namespace KitapciOtomasyon
                 txt.BorderStyle = BorderStyle.FixedSingle;
                 txt.Font = new Font("Segoe UI", 10F);
                 txt.ForeColor = Color.FromArgb(44, 62, 80);
+                txt.BackColor = Color.White;
                 return;
             }
 
@@ -50,6 +52,7 @@ namespace KitapciOtomasyon
             if (dtp != null)
             {
                 dtp.Font = new Font("Segoe UI", 10F);
+                dtp.CalendarForeColor = Color.FromArgb(44, 62, 80);
                 return;
             }
 
@@ -69,23 +72,45 @@ namespace KitapciOtomasyon
                 return;
             }
 
+            if (kontrol.Name == "pnlUst")
+            {
+                kontrol.Paint += UstPanelBoyama;
+            }
+
             foreach (Control altKontrol in kontrol.Controls)
             {
                 Stille(altKontrol);
             }
         }
 
+        // Ana ekranin ust basligina yumusak gecisli lacivert zemin cizer
+        private static void UstPanelBoyama(object sender, PaintEventArgs e)
+        {
+            Control panel = (Control)sender;
+            if (panel.Width <= 0 || panel.Height <= 0)
+            {
+                return;
+            }
+
+            Rectangle alan = new Rectangle(0, 0, panel.Width, panel.Height);
+            using (LinearGradientBrush firca = new LinearGradientBrush(alan,
+                Color.FromArgb(21, 56, 92), Color.FromArgb(41, 110, 166), 2f))
+            {
+                e.Graphics.FillRectangle(firca, alan);
+            }
+        }
+
         private static void GridStille(DataGridView dgv)
         {
-            dgv.BorderStyle = BorderStyle.FixedSingle;
+            dgv.BorderStyle = BorderStyle.None;
             dgv.BackgroundColor = Color.White;
-            dgv.GridColor = Color.FromArgb(221, 227, 234);
+            dgv.GridColor = Color.FromArgb(232, 237, 243);
             dgv.EnableHeadersVisualStyles = false;
             dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgv.ColumnHeadersHeight = 36;
-            dgv.RowTemplate.Height = 30;
+            dgv.ColumnHeadersHeight = 38;
+            dgv.RowTemplate.Height = 32;
 
             dgv.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
             {
@@ -95,7 +120,7 @@ namespace KitapciOtomasyon
                 Alignment = DataGridViewContentAlignment.MiddleLeft,
                 SelectionBackColor = AnaRenk,
                 SelectionForeColor = Color.White,
-                Padding = new Padding(4, 0, 4, 0)
+                Padding = new Padding(8, 0, 4, 0)
             };
 
             dgv.DefaultCellStyle = new DataGridViewCellStyle
@@ -103,17 +128,35 @@ namespace KitapciOtomasyon
                 BackColor = Color.White,
                 ForeColor = Color.FromArgb(44, 62, 80),
                 Font = new Font("Segoe UI", 9.5F),
-                SelectionBackColor = Color.FromArgb(214, 228, 240),
-                SelectionForeColor = Color.FromArgb(31, 41, 55),
-                Padding = new Padding(4, 0, 4, 0)
+                SelectionBackColor = Color.FromArgb(220, 233, 245),
+                SelectionForeColor = Color.FromArgb(31, 58, 95),
+                Padding = new Padding(8, 0, 4, 0)
             };
 
             dgv.AlternatingRowsDefaultCellStyle = new DataGridViewCellStyle
             {
-                BackColor = Color.FromArgb(242, 246, 250),
-                SelectionBackColor = Color.FromArgb(214, 228, 240),
-                SelectionForeColor = Color.FromArgb(31, 41, 55)
+                BackColor = Color.FromArgb(247, 249, 252),
+                SelectionBackColor = Color.FromArgb(220, 233, 245),
+                SelectionForeColor = Color.FromArgb(31, 58, 95)
             };
+
+            // Fareyle satir uzerine gelince satiri hafifce belirginlestir
+            dgv.CellMouseEnter += delegate(object sender, DataGridViewCellEventArgs e)
+            {
+                if (e.RowIndex >= 0)
+                {
+                    dgv.Rows[e.RowIndex].DefaultCellStyle.BackColor = Color.FromArgb(234, 242, 250);
+                }
+            };
+            dgv.CellMouseLeave += delegate(object sender, DataGridViewCellEventArgs e)
+            {
+                if (e.RowIndex >= 0)
+                {
+                    dgv.Rows[e.RowIndex].DefaultCellStyle.BackColor = Color.Empty;
+                }
+            };
+
+            Yuvarlat(dgv, 12);
         }
 
         private static void ButonStille(Button btn)
@@ -148,6 +191,34 @@ namespace KitapciOtomasyon
             btn.ForeColor = Color.White;
             btn.Font = new Font("Segoe UI", btn.Height >= 42 ? 10.5F : 9.5F, FontStyle.Bold);
             btn.Cursor = Cursors.Hand;
+            Yuvarlat(btn, btn.Height >= 42 ? 10 : 8);
+        }
+
+        // Kontrolun koselerini yuvarlatir
+        public static void Yuvarlat(Control kontrol, int cap)
+        {
+            if (kontrol.Width <= 0 || kontrol.Height <= 0)
+            {
+                return;
+            }
+
+            int yaricap = cap;
+            int enFazla = System.Math.Min(kontrol.Width, kontrol.Height) / 2;
+            if (yaricap > enFazla)
+            {
+                yaricap = enFazla;
+            }
+
+            using (GraphicsPath yol = new GraphicsPath())
+            {
+                int boyut = yaricap * 2;
+                yol.AddArc(0, 0, boyut, boyut, 180, 90);
+                yol.AddArc(kontrol.Width - boyut - 1, 0, boyut, boyut, 270, 90);
+                yol.AddArc(kontrol.Width - boyut - 1, kontrol.Height - boyut - 1, boyut, boyut, 0, 90);
+                yol.AddArc(0, kontrol.Height - boyut - 1, boyut, boyut, 90, 90);
+                yol.CloseFigure();
+                kontrol.Region = new Region(yol);
+            }
         }
     }
 }
