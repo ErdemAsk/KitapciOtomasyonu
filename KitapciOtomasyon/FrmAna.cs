@@ -53,6 +53,12 @@ namespace KitapciOtomasyon
             form.ShowDialog();
         }
 
+        private void btnDetaylar_Click(object sender, EventArgs e)
+        {
+            FrmDetaylar form = new FrmDetaylar();
+            form.ShowDialog();
+        }
+
         private void btnCikis_Click(object sender, EventArgs e)
         {
             this.Close();

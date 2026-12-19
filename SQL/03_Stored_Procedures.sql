@@ -302,3 +302,17 @@ BEGIN
     ORDER BY SUM(s.Adet) DESC, m.MusteriID ASC;
 END;
 GO
+
+-- En çok satan kitabı getirir
+CREATE PROCEDURE sp_EnCokSatanKitabiGetir
+AS
+BEGIN
+    SELECT TOP 1 k.KitapID AS 'ID',
+           k.KitapAdi AS 'KİTAP ADI',
+           SUM(s.Adet) AS 'TOPLAM ADET'
+    FROM Kitaplar k
+    INNER JOIN Satislar s ON k.KitapID = s.KitapID
+    GROUP BY k.KitapID, k.KitapAdi
+    ORDER BY SUM(s.Adet) DESC, k.KitapID ASC;
+END;
+GO

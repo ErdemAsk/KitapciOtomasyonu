@@ -14,6 +14,7 @@ namespace KitapciOtomasyon
         private void FrmRaporlar_Load(object sender, EventArgs e)
         {
             EnPahaliGetir();
+            EnCokSatanGetir();
             EnCokAlanGetir();
         }
 
@@ -26,6 +27,18 @@ namespace KitapciOtomasyon
             catch (Exception ex)
             {
                 MessageBox.Show("En pahalı kitap getirilemedi: " + ex.Message);
+            }
+        }
+
+        private void EnCokSatanGetir()
+        {
+            try
+            {
+                dgvEnCokSatan.DataSource = DbHelper.Listele("sp_EnCokSatanKitabiGetir");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("En çok satan kitap getirilemedi: " + ex.Message);
             }
         }
 
@@ -44,6 +57,11 @@ namespace KitapciOtomasyon
         private void btnEnPahali_Click(object sender, EventArgs e)
         {
             EnPahaliGetir();
+        }
+
+        private void btnEnCokSatan_Click(object sender, EventArgs e)
+        {
+            EnCokSatanGetir();
         }
 
         private void btnEnCokAlan_Click(object sender, EventArgs e)

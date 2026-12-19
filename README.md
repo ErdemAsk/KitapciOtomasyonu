@@ -5,11 +5,11 @@
 
 ## Proje Hakkında
 
-Kitapçı veritabanı projesi. Kitaplar, yazarlar, yayınevleri, kategoriler, müşteriler ve satışlar olmak üzere 6 tablodan oluşur. Ekleme, güncelleme, silme ve listeleme işlemleri stored procedure'ler ile yapılır. Projenin masaüstü arayüzü C# WinForms ile `KitapciOtomasyon` klasöründe hazırlanmıştır.
+Kitapçı veritabanı projesi. Kitaplar, yazarlar, yayınevleri, kategoriler, müşteriler ve satışlar olmak üzere 6 tablodan oluşur. Ekleme, güncelleme, silme ve listeleme işlemleri stored procedure'ler ile yapılır. Kitapları ve satışları ilişkili tablolarla birlikte gösteren view'lar ve detay ekranı bulunur. Projenin masaüstü arayüzü C# WinForms ile `KitapciOtomasyon` klasöründe hazırlanmıştır.
 
 | Bölüm | Klasör | Açıklama |
 |---|---|---|
-| Veritabanı | `SQL/` | Tablolar, örnek veriler, stored procedure'ler, trigger ve index'ler |
+| Veritabanı | `SQL/` | Tablolar, örnek veriler, stored procedure'ler, trigger, index ve view'lar |
 | Masaüstü uygulaması | `KitapciOtomasyon/` | C# WinForms arayüzü (sadece stored procedure çağırır) |
 
 ## Tablolar
@@ -61,11 +61,21 @@ Her tablo için ekle, güncelle, sil ve listele stored procedure'leri vardır.
 - `trg_SatisEkle_StokDusur`: Satış eklendiğinde ilgili kitabın stok adedini satılan adet kadar düşürür.
 - `IX_Kitaplar_KitapAdi`, `IX_Musteriler_Ad`, `IX_Satislar_MusteriID`: Arama ve sorguları hızlandıran index'ler.
 
+## View'lar
+
+| View | Açıklama |
+|---|---|
+| vw_KitapDetay | Kitapları kategori, yazar ve yayınevi adlarıyla birlikte listeler |
+| vw_SatisDetay | Satışları müşteri adı, kitap adı ve toplam tutar ile birlikte listeler |
+
+Detay ekranındaki listeler `sp_KitapDetayListele` ve `sp_SatisDetayListele` stored procedure'leri ile bu view'lardan getirilir.
+
 ## Özel Sorgular
 
 | Procedure | Açıklama |
 |---|---|
 | sp_EnPahaliKitabiGetir | En pahalı kitabı getirir |
+| sp_EnCokSatanKitabiGetir | En çok satan kitabı getirir |
 | sp_EnCokKitapAlanMusteriyiGetir | En çok kitap alan müşteriyi getirir |
 
 ## C# WinForms Uygulaması
@@ -75,9 +85,10 @@ Masaüstü otomasyonu `KitapciOtomasyon` klasöründedir. Visual Studio'da `Kita
 - Veritabanı bağlantı cümlesi `App.config` dosyasında tutulur.
 - `DbHelper.cs` içindeki komutlar `CommandType.StoredProcedure` ile çalıştırılır. Uygulamada elle SQL sorgusu yazılmamıştır.
 - `Tema.cs` formlardaki ortak renk, buton ve tablo görünüm ayarlarını uygular.
-- Ana ekrandan Kategoriler, Yazarlar, Yayınevleri, Kitaplar, Müşteriler, Satışlar ve Raporlar ekranlarına geçilir.
+- Ana ekrandan Kategoriler, Yazarlar, Yayınevleri, Kitaplar, Müşteriler, Satışlar, Raporlar ve Detaylar ekranlarına geçilir.
 - Tablo ekranlarında listeleme, ekleme, güncelleme, silme ve formu temizleme işlemleri vardır. Kayıt seçilince bilgileri alttaki alanlara gelir.
-- Raporlar ekranında en pahalı kitap ve en çok kitap alan müşteri stored procedure'ler ile getirilir.
+- Raporlar ekranında en pahalı kitap, en çok satan kitap ve en çok kitap alan müşteri stored procedure'ler ile getirilir.
+- Detaylar ekranında kitaplar ve satışlar view'lar üzerinden ilişkili bilgileriyle listelenir.
 - Satış ekleme ve kitap stok düşürme işlemi `trg_SatisEkle_StokDusur` trigger'ı ile birlikte çalışır.
 
 ### Ana Ekran
@@ -112,6 +123,10 @@ Masaüstü otomasyonu `KitapciOtomasyon` klasöründedir. Visual Studio'da `Kita
 
 ![Raporlar](gorseller/uygulama_raporlar.png)
 
+### Detaylar
+
+![Detaylar](gorseller/uygulama_detaylar.png)
+
 ## Dosyalar
 
 | Dosya | Açıklama |
@@ -120,6 +135,7 @@ Masaüstü otomasyonu `KitapciOtomasyon` klasöründedir. Visual Studio'da `Kita
 | `SQL/02_Ornek_Veriler.sql` | Tablolara örnek verileri ekler |
 | `SQL/03_Stored_Procedures.sql` | CRUD ve özel sorgu stored procedure'leri |
 | `SQL/04_Trigger_ve_Index.sql` | Stok trigger'ı ve index'ler |
+| `SQL/05_Viewlar.sql` | View'lar ve detay listeleme stored procedure'leri |
 | `KitapciOtomasyon/` | C# WinForms otomasyonu (formlar, `DbHelper.cs`, `Tema.cs`, `App.config`) |
 | `gorseller/kitapci_diyagram.png` | ER diyagramı |
 | `gorseller/uygulama_*.png` | Uygulama ekran görüntüleri |
@@ -130,7 +146,8 @@ Masaüstü otomasyonu `KitapciOtomasyon` klasöründedir. Visual Studio'da `Kita
 2. Ardından `SQL/02_Ornek_Veriler.sql` dosyasını çalıştırın. Örnek veriler tablolara eklenir.
 3. `SQL/03_Stored_Procedures.sql` dosyasını çalıştırın. CRUD ve özel sorgu procedure'leri oluşur.
 4. `SQL/04_Trigger_ve_Index.sql` dosyasını çalıştırın. Stok trigger'ı ve index'ler oluşur.
-5. `KitapciOtomasyon/KitapciOtomasyon.sln` dosyasını Visual Studio ile açıp çalıştırın. Bağlantı cümlesi `KitapciOtomasyon/App.config` içindedir; SQL Server adınız farklıysa `Data Source` kısmını değiştirin.
+5. `SQL/05_Viewlar.sql` dosyasını çalıştırın. View'lar ve detay listeleme procedure'leri oluşur.
+6. `KitapciOtomasyon/KitapciOtomasyon.sln` dosyasını Visual Studio ile açıp çalıştırın. Bağlantı cümlesi `KitapciOtomasyon/App.config` içindedir; SQL Server adınız farklıysa `Data Source` kısmını değiştirin.
 
 ## Örnek Veriler
 

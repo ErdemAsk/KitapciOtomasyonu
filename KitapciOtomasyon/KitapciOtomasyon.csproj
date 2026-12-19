@@ -93,6 +93,12 @@
     <Compile Include="FrmRaporlar.Designer.cs">
       <DependentUpon>FrmRaporlar.cs</DependentUpon>
     </Compile>
+    <Compile Include="FrmDetaylar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmDetaylar.Designer.cs">
+      <DependentUpon>FrmDetaylar.cs</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

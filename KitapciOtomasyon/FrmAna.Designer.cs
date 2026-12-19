@@ -20,12 +20,13 @@ namespace KitapciOtomasyon
             this.lblAltBaslik = new System.Windows.Forms.Label();
             this.pnlCizgi = new System.Windows.Forms.Panel();
             this.btnKategoriler = new System.Windows.Forms.Button();
-            this.btnMusteriler = new System.Windows.Forms.Button();
             this.btnYazarlar = new System.Windows.Forms.Button();
-            this.btnSatislar = new System.Windows.Forms.Button();
             this.btnYayinevleri = new System.Windows.Forms.Button();
-            this.btnRaporlar = new System.Windows.Forms.Button();
             this.btnKitaplar = new System.Windows.Forms.Button();
+            this.btnMusteriler = new System.Windows.Forms.Button();
+            this.btnSatislar = new System.Windows.Forms.Button();
+            this.btnRaporlar = new System.Windows.Forms.Button();
+            this.btnDetaylar = new System.Windows.Forms.Button();
             this.btnCikis = new System.Windows.Forms.Button();
             this.lblYapan = new System.Windows.Forms.Label();
             this.pnlUst.SuspendLayout();
@@ -36,7 +37,7 @@ namespace KitapciOtomasyon
             this.pnlUst.Location = new System.Drawing.Point(0, 0);
             this.pnlUst.Name = "pnlUst";
             this.pnlUst.Size = new System.Drawing.Size(560, 108);
-            this.pnlUst.TabIndex = 8;
+            this.pnlUst.TabIndex = 9;
 
             this.lblBaslik.AutoSize = false;
             this.lblBaslik.BackColor = System.Drawing.Color.Transparent;
@@ -71,66 +72,77 @@ namespace KitapciOtomasyon
             this.pnlUst.Controls.Add(this.lblAltBaslik);
             this.pnlUst.Controls.Add(this.pnlCizgi);
 
-            this.btnKategoriler.Location = new System.Drawing.Point(50, 142);
+            // 1. satir
+            this.btnKategoriler.Location = new System.Drawing.Point(25, 136);
             this.btnKategoriler.Name = "btnKategoriler";
-            this.btnKategoriler.Size = new System.Drawing.Size(215, 46);
+            this.btnKategoriler.Size = new System.Drawing.Size(160, 46);
             this.btnKategoriler.TabIndex = 0;
             this.btnKategoriler.Text = "Kategoriler";
             this.btnKategoriler.UseVisualStyleBackColor = true;
             this.btnKategoriler.Click += new System.EventHandler(this.btnKategoriler_Click);
 
-            this.btnMusteriler.Location = new System.Drawing.Point(295, 142);
-            this.btnMusteriler.Name = "btnMusteriler";
-            this.btnMusteriler.Size = new System.Drawing.Size(215, 46);
-            this.btnMusteriler.TabIndex = 1;
-            this.btnMusteriler.Text = "Müşteriler";
-            this.btnMusteriler.UseVisualStyleBackColor = true;
-            this.btnMusteriler.Click += new System.EventHandler(this.btnMusteriler_Click);
-
-            this.btnYazarlar.Location = new System.Drawing.Point(50, 198);
+            this.btnYazarlar.Location = new System.Drawing.Point(200, 136);
             this.btnYazarlar.Name = "btnYazarlar";
-            this.btnYazarlar.Size = new System.Drawing.Size(215, 46);
-            this.btnYazarlar.TabIndex = 2;
+            this.btnYazarlar.Size = new System.Drawing.Size(160, 46);
+            this.btnYazarlar.TabIndex = 1;
             this.btnYazarlar.Text = "Yazarlar";
             this.btnYazarlar.UseVisualStyleBackColor = true;
             this.btnYazarlar.Click += new System.EventHandler(this.btnYazarlar_Click);
 
-            this.btnSatislar.Location = new System.Drawing.Point(295, 198);
-            this.btnSatislar.Name = "btnSatislar";
-            this.btnSatislar.Size = new System.Drawing.Size(215, 46);
-            this.btnSatislar.TabIndex = 3;
-            this.btnSatislar.Text = "Satışlar";
-            this.btnSatislar.UseVisualStyleBackColor = true;
-            this.btnSatislar.Click += new System.EventHandler(this.btnSatislar_Click);
-
-            this.btnYayinevleri.Location = new System.Drawing.Point(50, 254);
+            this.btnYayinevleri.Location = new System.Drawing.Point(375, 136);
             this.btnYayinevleri.Name = "btnYayinevleri";
-            this.btnYayinevleri.Size = new System.Drawing.Size(215, 46);
-            this.btnYayinevleri.TabIndex = 4;
+            this.btnYayinevleri.Size = new System.Drawing.Size(160, 46);
+            this.btnYayinevleri.TabIndex = 2;
             this.btnYayinevleri.Text = "Yayınevleri";
             this.btnYayinevleri.UseVisualStyleBackColor = true;
             this.btnYayinevleri.Click += new System.EventHandler(this.btnYayinevleri_Click);
 
-            this.btnRaporlar.Location = new System.Drawing.Point(295, 254);
-            this.btnRaporlar.Name = "btnRaporlar";
-            this.btnRaporlar.Size = new System.Drawing.Size(215, 46);
-            this.btnRaporlar.TabIndex = 5;
-            this.btnRaporlar.Text = "Raporlar";
-            this.btnRaporlar.UseVisualStyleBackColor = true;
-            this.btnRaporlar.Click += new System.EventHandler(this.btnRaporlar_Click);
-
-            this.btnKitaplar.Location = new System.Drawing.Point(50, 310);
+            // 2. satir
+            this.btnKitaplar.Location = new System.Drawing.Point(25, 194);
             this.btnKitaplar.Name = "btnKitaplar";
-            this.btnKitaplar.Size = new System.Drawing.Size(215, 46);
-            this.btnKitaplar.TabIndex = 6;
+            this.btnKitaplar.Size = new System.Drawing.Size(160, 46);
+            this.btnKitaplar.TabIndex = 3;
             this.btnKitaplar.Text = "Kitaplar";
             this.btnKitaplar.UseVisualStyleBackColor = true;
             this.btnKitaplar.Click += new System.EventHandler(this.btnKitaplar_Click);
 
-            this.btnCikis.Location = new System.Drawing.Point(295, 310);
+            this.btnMusteriler.Location = new System.Drawing.Point(200, 194);
+            this.btnMusteriler.Name = "btnMusteriler";
+            this.btnMusteriler.Size = new System.Drawing.Size(160, 46);
+            this.btnMusteriler.TabIndex = 4;
+            this.btnMusteriler.Text = "Müşteriler";
+            this.btnMusteriler.UseVisualStyleBackColor = true;
+            this.btnMusteriler.Click += new System.EventHandler(this.btnMusteriler_Click);
+
+            this.btnSatislar.Location = new System.Drawing.Point(375, 194);
+            this.btnSatislar.Name = "btnSatislar";
+            this.btnSatislar.Size = new System.Drawing.Size(160, 46);
+            this.btnSatislar.TabIndex = 5;
+            this.btnSatislar.Text = "Satışlar";
+            this.btnSatislar.UseVisualStyleBackColor = true;
+            this.btnSatislar.Click += new System.EventHandler(this.btnSatislar_Click);
+
+            // 3. satir
+            this.btnRaporlar.Location = new System.Drawing.Point(25, 252);
+            this.btnRaporlar.Name = "btnRaporlar";
+            this.btnRaporlar.Size = new System.Drawing.Size(160, 46);
+            this.btnRaporlar.TabIndex = 6;
+            this.btnRaporlar.Text = "Raporlar";
+            this.btnRaporlar.UseVisualStyleBackColor = true;
+            this.btnRaporlar.Click += new System.EventHandler(this.btnRaporlar_Click);
+
+            this.btnDetaylar.Location = new System.Drawing.Point(200, 252);
+            this.btnDetaylar.Name = "btnDetaylar";
+            this.btnDetaylar.Size = new System.Drawing.Size(160, 46);
+            this.btnDetaylar.TabIndex = 7;
+            this.btnDetaylar.Text = "Detaylar";
+            this.btnDetaylar.UseVisualStyleBackColor = true;
+            this.btnDetaylar.Click += new System.EventHandler(this.btnDetaylar_Click);
+
+            this.btnCikis.Location = new System.Drawing.Point(375, 252);
             this.btnCikis.Name = "btnCikis";
-            this.btnCikis.Size = new System.Drawing.Size(215, 46);
-            this.btnCikis.TabIndex = 7;
+            this.btnCikis.Size = new System.Drawing.Size(160, 46);
+            this.btnCikis.TabIndex = 8;
             this.btnCikis.Text = "Çıkış";
             this.btnCikis.UseVisualStyleBackColor = true;
             this.btnCikis.Click += new System.EventHandler(this.btnCikis_Click);
@@ -139,24 +151,25 @@ namespace KitapciOtomasyon
             this.lblYapan.BackColor = System.Drawing.Color.Transparent;
             this.lblYapan.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblYapan.ForeColor = System.Drawing.Color.FromArgb(127, 140, 141);
-            this.lblYapan.Location = new System.Drawing.Point(0, 374);
+            this.lblYapan.Location = new System.Drawing.Point(0, 318);
             this.lblYapan.Name = "lblYapan";
             this.lblYapan.Size = new System.Drawing.Size(560, 18);
-            this.lblYapan.TabIndex = 9;
+            this.lblYapan.TabIndex = 10;
             this.lblYapan.Text = "Hazırlayan: Erdem Aşık";
             this.lblYapan.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(560, 402);
+            this.ClientSize = new System.Drawing.Size(560, 352);
             this.Controls.Add(this.lblYapan);
             this.Controls.Add(this.btnCikis);
-            this.Controls.Add(this.btnKitaplar);
+            this.Controls.Add(this.btnDetaylar);
             this.Controls.Add(this.btnRaporlar);
-            this.Controls.Add(this.btnYayinevleri);
             this.Controls.Add(this.btnSatislar);
-            this.Controls.Add(this.btnYazarlar);
             this.Controls.Add(this.btnMusteriler);
+            this.Controls.Add(this.btnKitaplar);
+            this.Controls.Add(this.btnYayinevleri);
+            this.Controls.Add(this.btnYazarlar);
             this.Controls.Add(this.btnKategoriler);
             this.Controls.Add(this.pnlUst);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -179,6 +192,7 @@ namespace KitapciOtomasyon
         private System.Windows.Forms.Button btnMusteriler;
         private System.Windows.Forms.Button btnSatislar;
         private System.Windows.Forms.Button btnRaporlar;
+        private System.Windows.Forms.Button btnDetaylar;
         private System.Windows.Forms.Button btnCikis;
         private System.Windows.Forms.Label lblYapan;
     }
