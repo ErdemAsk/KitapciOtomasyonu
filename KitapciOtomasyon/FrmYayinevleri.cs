@@ -9,6 +9,7 @@ namespace KitapciOtomasyon
         public FrmYayinevleri()
         {
             InitializeComponent();
+            Tema.Uygula(this);
         }
 
         private void FrmYayinevleri_Load(object sender, EventArgs e)

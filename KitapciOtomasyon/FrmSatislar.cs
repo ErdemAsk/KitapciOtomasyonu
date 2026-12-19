@@ -9,6 +9,7 @@ namespace KitapciOtomasyon
         public FrmSatislar()
         {
             InitializeComponent();
+            Tema.Uygula(this);
         }
 
         private void FrmSatislar_Load(object sender, EventArgs e)

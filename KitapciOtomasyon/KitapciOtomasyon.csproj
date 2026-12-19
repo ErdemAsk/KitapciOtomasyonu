@@ -44,6 +44,7 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="DbHelper.cs" />
+    <Compile Include="Tema.cs" />
     <Compile Include="FrmAna.cs">
       <SubType>Form</SubType>
     </Compile>

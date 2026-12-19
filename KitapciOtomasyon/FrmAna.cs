@@ -8,6 +8,7 @@ namespace KitapciOtomasyon
         public FrmAna()
         {
             InitializeComponent();
+            Tema.Uygula(this);
         }
 
         private void btnKategoriler_Click(object sender, EventArgs e)

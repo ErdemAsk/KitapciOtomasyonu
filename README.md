@@ -69,6 +69,7 @@ Masaüstü otomasyonu `KitapciOtomasyon` klasöründedir. Visual Studio'da `Kita
 
 - Veritabanı bağlantı cümlesi `App.config` dosyasında tutulur.
 - `DbHelper.cs` içindeki komutlar `CommandType.StoredProcedure` ile çalıştırılır. Uygulamada elle SQL sorgusu yazılmamıştır.
+- `Tema.cs` formlardaki ortak renk, buton ve tablo görünüm ayarlarını uygular.
 - Ana ekrandan Kategoriler, Yazarlar, Yayınevleri, Kitaplar, Müşteriler, Satışlar ve Raporlar ekranlarına geçilir.
 - Tablo ekranlarında listeleme, ekleme, güncelleme, silme ve formu temizleme işlemleri vardır. Kayıt seçilince bilgileri alttaki alanlara gelir.
 - Raporlar ekranında en pahalı kitap ve en çok kitap alan müşteri stored procedure'ler ile getirilir.
@@ -114,7 +115,7 @@ Masaüstü otomasyonu `KitapciOtomasyon` klasöründedir. Visual Studio'da `Kita
 | `SQL/02_Ornek_Veriler.sql` | Tablolara örnek verileri ekler |
 | `SQL/03_Stored_Procedures.sql` | CRUD ve özel sorgu stored procedure'leri |
 | `SQL/04_Trigger_ve_Index.sql` | Stok trigger'ı ve index'ler |
-| `KitapciOtomasyon/` | C# WinForms otomasyonu (formlar, `DbHelper.cs`, `App.config`) |
+| `KitapciOtomasyon/` | C# WinForms otomasyonu (formlar, `DbHelper.cs`, `Tema.cs`, `App.config`) |
 | `gorseller/kitapci_diyagram.png` | ER diyagramı |
 | `gorseller/uygulama_*.png` | Uygulama ekran görüntüleri |
 

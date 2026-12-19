@@ -9,6 +9,7 @@ namespace KitapciOtomasyon
         public FrmMusteriler()
         {
             InitializeComponent();
+            Tema.Uygula(this);
         }
 
         private void FrmMusteriler_Load(object sender, EventArgs e)

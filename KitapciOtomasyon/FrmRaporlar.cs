@@ -8,6 +8,7 @@ namespace KitapciOtomasyon
         public FrmRaporlar()
         {
             InitializeComponent();
+            Tema.Uygula(this);
         }
 
         private void FrmRaporlar_Load(object sender, EventArgs e)
