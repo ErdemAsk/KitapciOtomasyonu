@@ -10,11 +10,6 @@ namespace KitapciOtomasyon
         {
             InitializeComponent();
             Tema.Uygula(this);
-
-            Tema.Yuvarlat(pnlKart1, 12);
-            Tema.Yuvarlat(pnlKart2, 12);
-            Tema.Yuvarlat(pnlKart3, 12);
-            Tema.Yuvarlat(pnlKart4, 12);
         }
 
         private void FrmIstatistik_Load(object sender, EventArgs e)

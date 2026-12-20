@@ -85,7 +85,7 @@ namespace KitapciOtomasyon
 
             this.lblStokDeger.AutoSize = false;
             this.lblStokDeger.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblStokDeger.ForeColor = System.Drawing.Color.FromArgb(31, 78, 121);
+            this.lblStokDeger.ForeColor = System.Drawing.Color.FromArgb(17, 122, 101);
             this.lblStokDeger.Location = new System.Drawing.Point(10, 28);
             this.lblStokDeger.Name = "lblStokDeger";
             this.lblStokDeger.Size = new System.Drawing.Size(173, 36);
@@ -113,7 +113,7 @@ namespace KitapciOtomasyon
 
             this.lblSatisDeger.AutoSize = false;
             this.lblSatisDeger.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblSatisDeger.ForeColor = System.Drawing.Color.FromArgb(31, 78, 121);
+            this.lblSatisDeger.ForeColor = System.Drawing.Color.FromArgb(185, 96, 15);
             this.lblSatisDeger.Location = new System.Drawing.Point(10, 28);
             this.lblSatisDeger.Name = "lblSatisDeger";
             this.lblSatisDeger.Size = new System.Drawing.Size(173, 36);
@@ -141,7 +141,7 @@ namespace KitapciOtomasyon
 
             this.lblCiroDeger.AutoSize = false;
             this.lblCiroDeger.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblCiroDeger.ForeColor = System.Drawing.Color.FromArgb(31, 78, 121);
+            this.lblCiroDeger.ForeColor = System.Drawing.Color.FromArgb(30, 132, 73);
             this.lblCiroDeger.Location = new System.Drawing.Point(10, 28);
             this.lblCiroDeger.Name = "lblCiroDeger";
             this.lblCiroDeger.Size = new System.Drawing.Size(200, 36);
