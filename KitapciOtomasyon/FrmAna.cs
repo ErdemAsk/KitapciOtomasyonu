@@ -59,6 +59,12 @@ namespace KitapciOtomasyon
             form.ShowDialog();
         }
 
+        private void btnIstatistik_Click(object sender, EventArgs e)
+        {
+            FrmIstatistik form = new FrmIstatistik();
+            form.ShowDialog();
+        }
+
         private void btnCikis_Click(object sender, EventArgs e)
         {
             this.Close();
