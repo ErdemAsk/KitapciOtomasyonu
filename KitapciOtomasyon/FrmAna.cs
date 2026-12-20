@@ -65,6 +65,12 @@ namespace KitapciOtomasyon
             form.ShowDialog();
         }
 
+        private void btnIslemLoglari_Click(object sender, EventArgs e)
+        {
+            FrmIslemLoglari form = new FrmIslemLoglari();
+            form.ShowDialog();
+        }
+
         private void btnCikis_Click(object sender, EventArgs e)
         {
             this.Close();

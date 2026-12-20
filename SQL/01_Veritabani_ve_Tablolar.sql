@@ -60,3 +60,14 @@ CREATE TABLE Satislar (
     FOREIGN KEY (KitapID) REFERENCES Kitaplar(KitapID)
 );
 GO
+
+-- IslemLoglari tablosu (tablolardaki degisikliklerin kaydi)
+CREATE TABLE IslemLoglari (
+    LogID INT IDENTITY(1,1) PRIMARY KEY,
+    IslemTuru NVARCHAR(20) NOT NULL,
+    TabloAdi NVARCHAR(50) NOT NULL,
+    KayitID INT NULL,
+    Aciklama NVARCHAR(300) NOT NULL,
+    IslemTarihi DATETIME NOT NULL DEFAULT GETDATE()
+);
+GO
