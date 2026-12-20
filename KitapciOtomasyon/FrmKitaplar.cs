@@ -84,6 +84,24 @@ namespace KitapciOtomasyon
                 return false;
             }
 
+            if (fiyat < 0)
+            {
+                MessageBox.Show("Fiyat 0 veya daha büyük olmalıdır.");
+                return false;
+            }
+
+            if (stok < 0)
+            {
+                MessageBox.Show("Stok adedi 0 veya daha büyük olmalıdır.");
+                return false;
+            }
+
+            if (kategoriID <= 0 || yazarID <= 0 || yayineviID <= 0)
+            {
+                MessageBox.Show("Kategori, yazar ve yayınevi ID 0'dan büyük olmalıdır.");
+                return false;
+            }
+
             return true;
         }
 

@@ -62,6 +62,18 @@ namespace KitapciOtomasyon
                 return false;
             }
 
+            if (musteriID <= 0 || kitapID <= 0)
+            {
+                MessageBox.Show("Müşteri ve kitap ID 0'dan büyük olmalıdır.");
+                return false;
+            }
+
+            if (adet <= 0)
+            {
+                MessageBox.Show("Adet 0'dan büyük olmalıdır.");
+                return false;
+            }
+
             return true;
         }
 

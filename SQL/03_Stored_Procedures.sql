@@ -244,6 +244,18 @@ CREATE PROCEDURE sp_Satis_Insert
     @Tarih DATE
 AS
 BEGIN
+    IF @Adet <= 0
+    BEGIN
+        RAISERROR('Satış adedi 0''dan büyük olmalıdır.', 16, 1);
+        RETURN;
+    END;
+
+    IF EXISTS (SELECT 1 FROM Kitaplar WHERE KitapID = @KitapID AND StokAdedi < @Adet)
+    BEGIN
+        RAISERROR('Yetersiz stok. Satış eklenemedi.', 16, 1);
+        RETURN;
+    END;
+
     INSERT INTO Satislar (MusteriID, KitapID, Adet, Tarih)
     VALUES (@MusteriID, @KitapID, @Adet, @Tarih);
 END;
@@ -257,6 +269,42 @@ CREATE PROCEDURE sp_Satis_Update
     @Tarih DATE
 AS
 BEGIN
+    IF @Adet <= 0
+    BEGIN
+        RAISERROR('Satış adedi 0''dan büyük olmalıdır.', 16, 1);
+        RETURN;
+    END;
+
+    DECLARE @EskiKitapID INT, @EskiAdet INT;
+
+    SELECT @EskiKitapID = KitapID,
+           @EskiAdet = Adet
+    FROM Satislar
+    WHERE SatisID = @SatisID;
+
+    IF @EskiKitapID IS NULL
+    BEGIN
+        RAISERROR('Satış kaydı bulunamadı.', 16, 1);
+        RETURN;
+    END;
+
+    IF @KitapID = @EskiKitapID
+    BEGIN
+        IF EXISTS (SELECT 1 FROM Kitaplar WHERE KitapID = @KitapID AND (StokAdedi + @EskiAdet) < @Adet)
+        BEGIN
+            RAISERROR('Yetersiz stok. Satış güncellenemedi.', 16, 1);
+            RETURN;
+        END;
+    END
+    ELSE
+    BEGIN
+        IF EXISTS (SELECT 1 FROM Kitaplar WHERE KitapID = @KitapID AND StokAdedi < @Adet)
+        BEGIN
+            RAISERROR('Yetersiz stok. Satış güncellenemedi.', 16, 1);
+            RETURN;
+        END;
+    END;
+
     UPDATE Satislar
     SET MusteriID = @MusteriID,
         KitapID = @KitapID,

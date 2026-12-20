@@ -101,6 +101,7 @@ Masaüstü otomasyonu `KitapciOtomasyon` klasöründedir. Visual Studio'da `Kita
 - Detaylar ekranında kitaplar ve satışlar view'lar üzerinden ilişkili bilgileriyle listelenir.
 - İstatistik ekranında kitap sayısı, stok, satış adedi ve ciro kartları ile kategori satış özeti ve en çok satan kitaplar gösterilir.
 - Satış ekleme, güncelleme ve silme işlemlerinde stok `trg_SatisEkle_StokDusur`, `trg_SatisGuncelle_StokDuzelt` ve `trg_SatisSil_StokGeriEkle` trigger'ları ile güncellenir.
+- Satış eklerken stok yetersizse veya adet 0 ya da negatifse işlem stored procedure tarafından engellenir.
 
 ### Ana Ekran
 
