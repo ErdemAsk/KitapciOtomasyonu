@@ -18,14 +18,14 @@ Veritabanında 7 tablo var: Kategoriler, Yazarlar, Yayinevleri, Kitaplar, Muster
 - **Kitaplar:** KitapID (PK), KitapAdi, Fiyat, StokAdedi, KategoriID (FK), YazarID (FK), YayineviID (FK)
 - **Musteriler:** MusteriID (PK), Ad, Soyad
 - **Satislar:** SatisID (PK), MusteriID (FK), KitapID (FK), Adet, Tarih
-- **IslemLoglari:** LogID (PK), IslemTuru, TabloAdi, KayitID, Aciklama, IslemTarihi
+- **IslemLoglari:** LogID (PK), IslemTuru, TabloAdi, KayitID, Aciklama, IslemTarihi, KategoriID (FK), YazarID (FK), YayineviID (FK), KitapID (FK), MusteriID (FK), SatisID (FK)
 
 İlişkiler:
 
 - Bir kategoride, yazarda veya yayınevinde birden fazla kitap olabilir (Kategoriler, Yazarlar ve Yayinevleri Kitaplar ile 1 - N).
 - Bir müşterinin birden fazla satışı olabilir (Musteriler - Satislar 1 - N).
 - Bir kitap birden fazla satışta geçebilir (Kitaplar - Satislar 1 - N).
-- IslemLoglari diğer tablolardaki değişiklikleri tutan bağımsız bir log tablosu. Kayıtlar silinse de loglar kalsın istediğim için FK koymadım.
+- IslemLoglari diğer 6 tabloyla da 1 - N ilişkilidir. KategoriID, YazarID, YayineviID, KitapID, MusteriID ve SatisID sütunları ilgili tablolara yabancı anahtarla (FK) bağlıdır. Kayıt silindiğinde log satırı silinmesin diye bu FK'lerde `ON DELETE SET NULL` kullanıldı; yani ilgili kayıt silinince FK sütunu NULL olur, log kaydı ve KayitID kalır. Böylece 7 tablonun tamamı birbiriyle ilişkilidir.
 
 ## Stored Procedure'ler
 
@@ -51,7 +51,7 @@ Stok için 3 trigger var:
 - `trg_SatisGuncelle_StokDuzelt` - satış güncellenince eski adet stoğa döner, yeni adet düşer
 - `trg_SatisSil_StokGeriEkle` - satış silinince adet stoğa geri eklenir
 
-Log için her tabloda birer trigger var (`trg_Kategori_Log`, `trg_Yazar_Log`, `trg_Yayinevi_Log`, `trg_Kitap_Log`, `trg_Musteri_Log`, `trg_Satis_Log`). Ekleme, güncelleme ve silme işlemlerini `IslemLoglari` tablosuna yazıyor.
+Log için her tabloda birer trigger var (`trg_Kategori_Log`, `trg_Yazar_Log`, `trg_Yayinevi_Log`, `trg_Kitap_Log`, `trg_Musteri_Log`, `trg_Satis_Log`). Ekleme, güncelleme ve silme işlemlerini `IslemLoglari` tablosuna yazıyor. Log satırında ilgili tablonun FK sütunu (KategoriID, YazarID, YayineviID, KitapID, MusteriID veya SatisID) doldurulur; silme logunda bu sütun NULL kalır, KayitID silinen kaydın numarasını tutar.
 
 Index'ler: `IX_Kitaplar_KitapAdi`, `IX_Musteriler_Ad`, `IX_Satislar_MusteriID`.
 

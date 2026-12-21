@@ -62,12 +62,26 @@ CREATE TABLE Satislar (
 GO
 
 -- IslemLoglari tablosu (tablolardaki degisikliklerin kaydi)
+-- Ilgili kaydin ID'si hem KayitID sutununda tutulur hem de ilgili tablonun FK sutununda.
+-- Kayit silinince FK NULL olur (ON DELETE SET NULL), log satiri silinmez.
 CREATE TABLE IslemLoglari (
     LogID INT IDENTITY(1,1) PRIMARY KEY,
     IslemTuru NVARCHAR(20) NOT NULL,
     TabloAdi NVARCHAR(50) NOT NULL,
     KayitID INT NULL,
     Aciklama NVARCHAR(300) NOT NULL,
-    IslemTarihi DATETIME NOT NULL DEFAULT GETDATE()
+    IslemTarihi DATETIME NOT NULL DEFAULT GETDATE(),
+    KategoriID INT NULL,
+    YazarID INT NULL,
+    YayineviID INT NULL,
+    KitapID INT NULL,
+    MusteriID INT NULL,
+    SatisID INT NULL,
+    CONSTRAINT FK_IslemLoglari_Kategori FOREIGN KEY (KategoriID) REFERENCES Kategoriler(KategoriID) ON DELETE SET NULL,
+    CONSTRAINT FK_IslemLoglari_Yazar FOREIGN KEY (YazarID) REFERENCES Yazarlar(YazarID) ON DELETE SET NULL,
+    CONSTRAINT FK_IslemLoglari_Yayinevi FOREIGN KEY (YayineviID) REFERENCES Yayinevleri(YayineviID) ON DELETE SET NULL,
+    CONSTRAINT FK_IslemLoglari_Kitap FOREIGN KEY (KitapID) REFERENCES Kitaplar(KitapID) ON DELETE SET NULL,
+    CONSTRAINT FK_IslemLoglari_Musteri FOREIGN KEY (MusteriID) REFERENCES Musteriler(MusteriID) ON DELETE SET NULL,
+    CONSTRAINT FK_IslemLoglari_Satis FOREIGN KEY (SatisID) REFERENCES Satislar(SatisID) ON DELETE SET NULL
 );
 GO
