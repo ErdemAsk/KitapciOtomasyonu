@@ -1,4 +1,4 @@
-namespace KitapciOtomasyon
+﻿namespace KitapciOtomasyon
 {
     partial class FrmKitaplar
     {
@@ -23,11 +23,11 @@ namespace KitapciOtomasyon
             this.lblStok = new System.Windows.Forms.Label();
             this.txtStok = new System.Windows.Forms.TextBox();
             this.lblKategoriID = new System.Windows.Forms.Label();
-            this.txtKategoriID = new System.Windows.Forms.TextBox();
+            this.cmbKategori = new System.Windows.Forms.ComboBox();
             this.lblYazarID = new System.Windows.Forms.Label();
-            this.txtYazarID = new System.Windows.Forms.TextBox();
+            this.cmbYazar = new System.Windows.Forms.ComboBox();
             this.lblYayineviID = new System.Windows.Forms.Label();
-            this.txtYayineviID = new System.Windows.Forms.TextBox();
+            this.cmbYayinevi = new System.Windows.Forms.ComboBox();
             this.btnEkle = new System.Windows.Forms.Button();
             this.btnGuncelle = new System.Windows.Forms.Button();
             this.btnSil = new System.Windows.Forms.Button();
@@ -86,36 +86,39 @@ namespace KitapciOtomasyon
             this.lblKategoriID.Location = new System.Drawing.Point(12, 378);
             this.lblKategoriID.Name = "lblKategoriID";
             this.lblKategoriID.TabIndex = 7;
-            this.lblKategoriID.Text = "Kategori ID:";
+            this.lblKategoriID.Text = "Kategori:";
 
-            this.txtKategoriID.Location = new System.Drawing.Point(95, 374);
-            this.txtKategoriID.Name = "txtKategoriID";
-            this.txtKategoriID.Size = new System.Drawing.Size(60, 23);
-            this.txtKategoriID.TabIndex = 8;
+            this.cmbKategori.FormattingEnabled = true;
+            this.cmbKategori.Location = new System.Drawing.Point(80, 374);
+            this.cmbKategori.Name = "cmbKategori";
+            this.cmbKategori.Size = new System.Drawing.Size(180, 25);
+            this.cmbKategori.TabIndex = 8;
 
             this.lblYazarID.AutoSize = true;
-            this.lblYazarID.Location = new System.Drawing.Point(170, 378);
+            this.lblYazarID.Location = new System.Drawing.Point(274, 378);
             this.lblYazarID.Name = "lblYazarID";
             this.lblYazarID.TabIndex = 9;
-            this.lblYazarID.Text = "Yazar ID:";
+            this.lblYazarID.Text = "Yazar:";
 
-            this.txtYazarID.Location = new System.Drawing.Point(240, 374);
-            this.txtYazarID.Name = "txtYazarID";
-            this.txtYazarID.Size = new System.Drawing.Size(60, 23);
-            this.txtYazarID.TabIndex = 10;
+            this.cmbYazar.FormattingEnabled = true;
+            this.cmbYazar.Location = new System.Drawing.Point(322, 374);
+            this.cmbYazar.Name = "cmbYazar";
+            this.cmbYazar.Size = new System.Drawing.Size(180, 25);
+            this.cmbYazar.TabIndex = 10;
 
             this.lblYayineviID.AutoSize = true;
-            this.lblYayineviID.Location = new System.Drawing.Point(315, 378);
+            this.lblYayineviID.Location = new System.Drawing.Point(516, 378);
             this.lblYayineviID.Name = "lblYayineviID";
             this.lblYayineviID.TabIndex = 11;
-            this.lblYayineviID.Text = "Yayınevi ID:";
+            this.lblYayineviID.Text = "Yayınevi:";
 
-            this.txtYayineviID.Location = new System.Drawing.Point(400, 374);
-            this.txtYayineviID.Name = "txtYayineviID";
-            this.txtYayineviID.Size = new System.Drawing.Size(60, 23);
-            this.txtYayineviID.TabIndex = 12;
+            this.cmbYayinevi.FormattingEnabled = true;
+            this.cmbYayinevi.Location = new System.Drawing.Point(584, 374);
+            this.cmbYayinevi.Name = "cmbYayinevi";
+            this.cmbYayinevi.Size = new System.Drawing.Size(200, 25);
+            this.cmbYayinevi.TabIndex = 12;
 
-            this.btnEkle.Location = new System.Drawing.Point(500, 372);
+            this.btnEkle.Location = new System.Drawing.Point(510, 412);
             this.btnEkle.Name = "btnEkle";
             this.btnEkle.Size = new System.Drawing.Size(78, 30);
             this.btnEkle.TabIndex = 13;
@@ -123,7 +126,7 @@ namespace KitapciOtomasyon
             this.btnEkle.UseVisualStyleBackColor = true;
             this.btnEkle.Click += new System.EventHandler(this.btnEkle_Click);
 
-            this.btnGuncelle.Location = new System.Drawing.Point(583, 372);
+            this.btnGuncelle.Location = new System.Drawing.Point(593, 412);
             this.btnGuncelle.Name = "btnGuncelle";
             this.btnGuncelle.Size = new System.Drawing.Size(78, 30);
             this.btnGuncelle.TabIndex = 14;
@@ -131,7 +134,7 @@ namespace KitapciOtomasyon
             this.btnGuncelle.UseVisualStyleBackColor = true;
             this.btnGuncelle.Click += new System.EventHandler(this.btnGuncelle_Click);
 
-            this.btnSil.Location = new System.Drawing.Point(666, 372);
+            this.btnSil.Location = new System.Drawing.Point(676, 412);
             this.btnSil.Name = "btnSil";
             this.btnSil.Size = new System.Drawing.Size(78, 30);
             this.btnSil.TabIndex = 15;
@@ -139,7 +142,7 @@ namespace KitapciOtomasyon
             this.btnSil.UseVisualStyleBackColor = true;
             this.btnSil.Click += new System.EventHandler(this.btnSil_Click);
 
-            this.btnTemizle.Location = new System.Drawing.Point(749, 372);
+            this.btnTemizle.Location = new System.Drawing.Point(759, 412);
             this.btnTemizle.Name = "btnTemizle";
             this.btnTemizle.Size = new System.Drawing.Size(78, 30);
             this.btnTemizle.TabIndex = 16;
@@ -149,16 +152,16 @@ namespace KitapciOtomasyon
 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(860, 420);
+            this.ClientSize = new System.Drawing.Size(860, 466);
             this.Controls.Add(this.btnTemizle);
             this.Controls.Add(this.btnSil);
             this.Controls.Add(this.btnGuncelle);
             this.Controls.Add(this.btnEkle);
-            this.Controls.Add(this.txtYayineviID);
+            this.Controls.Add(this.cmbYayinevi);
             this.Controls.Add(this.lblYayineviID);
-            this.Controls.Add(this.txtYazarID);
+            this.Controls.Add(this.cmbYazar);
             this.Controls.Add(this.lblYazarID);
-            this.Controls.Add(this.txtKategoriID);
+            this.Controls.Add(this.cmbKategori);
             this.Controls.Add(this.lblKategoriID);
             this.Controls.Add(this.txtStok);
             this.Controls.Add(this.lblStok);
@@ -186,11 +189,11 @@ namespace KitapciOtomasyon
         private System.Windows.Forms.Label lblStok;
         private System.Windows.Forms.TextBox txtStok;
         private System.Windows.Forms.Label lblKategoriID;
-        private System.Windows.Forms.TextBox txtKategoriID;
+        private System.Windows.Forms.ComboBox cmbKategori;
         private System.Windows.Forms.Label lblYazarID;
-        private System.Windows.Forms.TextBox txtYazarID;
+        private System.Windows.Forms.ComboBox cmbYazar;
         private System.Windows.Forms.Label lblYayineviID;
-        private System.Windows.Forms.TextBox txtYayineviID;
+        private System.Windows.Forms.ComboBox cmbYayinevi;
         private System.Windows.Forms.Button btnEkle;
         private System.Windows.Forms.Button btnGuncelle;
         private System.Windows.Forms.Button btnSil;

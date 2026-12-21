@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
 
@@ -14,7 +15,54 @@ namespace KitapciOtomasyon
 
         private void FrmKitaplar_Load(object sender, EventArgs e)
         {
+            ComboBoxlariDoldur();
             Listele();
+        }
+
+        private void ComboBoxlariDoldur()
+        {
+            try
+            {
+                cmbKategori.DisplayMember = "Ad";
+                cmbKategori.ValueMember = "ID";
+                cmbKategori.DataSource = SecimTablosu(DbHelper.Listele("sp_Kategori_Select"), false);
+
+                cmbYazar.DisplayMember = "Ad";
+                cmbYazar.ValueMember = "ID";
+                cmbYazar.DataSource = SecimTablosu(DbHelper.Listele("sp_Yazar_Select"), true);
+
+                cmbYayinevi.DisplayMember = "Ad";
+                cmbYayinevi.ValueMember = "ID";
+                cmbYayinevi.DataSource = SecimTablosu(DbHelper.Listele("sp_Yayinevi_Select"), false);
+
+                cmbKategori.SelectedIndex = -1;
+                cmbYazar.SelectedIndex = -1;
+                cmbYayinevi.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Seçim listeleri getirilemedi: " + ex.Message);
+            }
+        }
+
+        // Listeleme procedure'ünden gelen ID ve ad bilgisini ComboBox için hazırlar
+        private static DataTable SecimTablosu(DataTable kaynak, bool soyadEkle)
+        {
+            DataTable tablo = new DataTable();
+            tablo.Columns.Add("ID", typeof(int));
+            tablo.Columns.Add("Ad", typeof(string));
+
+            foreach (DataRow satir in kaynak.Rows)
+            {
+                string ad = Convert.ToString(satir[1]);
+                if (soyadEkle && kaynak.Columns.Count > 2)
+                {
+                    ad += " " + Convert.ToString(satir[2]);
+                }
+                tablo.Rows.Add(Convert.ToInt32(satir[0]), ad);
+            }
+
+            return tablo;
         }
 
         private void Listele()
@@ -34,9 +82,9 @@ namespace KitapciOtomasyon
             txtKitapAdi.Clear();
             txtFiyat.Clear();
             txtStok.Clear();
-            txtKategoriID.Clear();
-            txtYazarID.Clear();
-            txtYayineviID.Clear();
+            cmbKategori.SelectedIndex = -1;
+            cmbYazar.SelectedIndex = -1;
+            cmbYayinevi.SelectedIndex = -1;
             dgvKitaplar.ClearSelection();
         }
 
@@ -66,23 +114,26 @@ namespace KitapciOtomasyon
                 return false;
             }
 
-            if (!int.TryParse(txtKategoriID.Text.Trim(), out kategoriID))
+            if (cmbKategori.SelectedIndex < 0 || cmbKategori.SelectedValue == null)
             {
-                MessageBox.Show("Kategori ID sayı olmalıdır.");
+                MessageBox.Show("Kategori seçiniz.");
                 return false;
             }
+            kategoriID = Convert.ToInt32(cmbKategori.SelectedValue);
 
-            if (!int.TryParse(txtYazarID.Text.Trim(), out yazarID))
+            if (cmbYazar.SelectedIndex < 0 || cmbYazar.SelectedValue == null)
             {
-                MessageBox.Show("Yazar ID sayı olmalıdır.");
+                MessageBox.Show("Yazar seçiniz.");
                 return false;
             }
+            yazarID = Convert.ToInt32(cmbYazar.SelectedValue);
 
-            if (!int.TryParse(txtYayineviID.Text.Trim(), out yayineviID))
+            if (cmbYayinevi.SelectedIndex < 0 || cmbYayinevi.SelectedValue == null)
             {
-                MessageBox.Show("Yayınevi ID sayı olmalıdır.");
+                MessageBox.Show("Yayınevi seçiniz.");
                 return false;
             }
+            yayineviID = Convert.ToInt32(cmbYayinevi.SelectedValue);
 
             if (fiyat < 0)
             {
@@ -93,12 +144,6 @@ namespace KitapciOtomasyon
             if (stok < 0)
             {
                 MessageBox.Show("Stok adedi 0 veya daha büyük olmalıdır.");
-                return false;
-            }
-
-            if (kategoriID <= 0 || yazarID <= 0 || yayineviID <= 0)
-            {
-                MessageBox.Show("Kategori, yazar ve yayınevi ID 0'dan büyük olmalıdır.");
                 return false;
             }
 
@@ -214,14 +259,14 @@ namespace KitapciOtomasyon
 
         private void dgvKitaplar_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (dgvKitaplar.CurrentRow != null)
+            if (dgvKitaplar.CurrentRow != null && dgvKitaplar.CurrentRow.Cells[0].Value != null)
             {
                 txtKitapAdi.Text = Convert.ToString(dgvKitaplar.CurrentRow.Cells[1].Value);
                 txtFiyat.Text = Convert.ToString(dgvKitaplar.CurrentRow.Cells[2].Value);
                 txtStok.Text = Convert.ToString(dgvKitaplar.CurrentRow.Cells[3].Value);
-                txtKategoriID.Text = Convert.ToString(dgvKitaplar.CurrentRow.Cells[4].Value);
-                txtYazarID.Text = Convert.ToString(dgvKitaplar.CurrentRow.Cells[5].Value);
-                txtYayineviID.Text = Convert.ToString(dgvKitaplar.CurrentRow.Cells[6].Value);
+                cmbKategori.SelectedValue = Convert.ToInt32(dgvKitaplar.CurrentRow.Cells[4].Value);
+                cmbYazar.SelectedValue = Convert.ToInt32(dgvKitaplar.CurrentRow.Cells[5].Value);
+                cmbYayinevi.SelectedValue = Convert.ToInt32(dgvKitaplar.CurrentRow.Cells[6].Value);
             }
         }
     }

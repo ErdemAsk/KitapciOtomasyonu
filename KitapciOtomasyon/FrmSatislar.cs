@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
 
@@ -14,7 +15,49 @@ namespace KitapciOtomasyon
 
         private void FrmSatislar_Load(object sender, EventArgs e)
         {
+            ComboBoxlariDoldur();
             Listele();
+        }
+
+        private void ComboBoxlariDoldur()
+        {
+            try
+            {
+                cmbMusteri.DisplayMember = "Ad";
+                cmbMusteri.ValueMember = "ID";
+                cmbMusteri.DataSource = SecimTablosu(DbHelper.Listele("sp_Musteri_Select"), true);
+
+                cmbKitap.DisplayMember = "Ad";
+                cmbKitap.ValueMember = "ID";
+                cmbKitap.DataSource = SecimTablosu(DbHelper.Listele("sp_Kitap_Select"), false);
+
+                cmbMusteri.SelectedIndex = -1;
+                cmbKitap.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Seçim listeleri getirilemedi: " + ex.Message);
+            }
+        }
+
+        // Listeleme procedure'ünden gelen ID ve ad bilgisini ComboBox için hazırlar
+        private static DataTable SecimTablosu(DataTable kaynak, bool soyadEkle)
+        {
+            DataTable tablo = new DataTable();
+            tablo.Columns.Add("ID", typeof(int));
+            tablo.Columns.Add("Ad", typeof(string));
+
+            foreach (DataRow satir in kaynak.Rows)
+            {
+                string ad = Convert.ToString(satir[1]);
+                if (soyadEkle && kaynak.Columns.Count > 2)
+                {
+                    ad += " " + Convert.ToString(satir[2]);
+                }
+                tablo.Rows.Add(Convert.ToInt32(satir[0]), ad);
+            }
+
+            return tablo;
         }
 
         private void Listele()
@@ -31,8 +74,8 @@ namespace KitapciOtomasyon
 
         private void Temizle()
         {
-            txtMusteriID.Clear();
-            txtKitapID.Clear();
+            cmbMusteri.SelectedIndex = -1;
+            cmbKitap.SelectedIndex = -1;
             txtAdet.Clear();
             dtpTarih.Value = DateTime.Today;
             dgvSatislar.ClearSelection();
@@ -44,27 +87,23 @@ namespace KitapciOtomasyon
             kitapID = 0;
             adet = 0;
 
-            if (!int.TryParse(txtMusteriID.Text.Trim(), out musteriID))
+            if (cmbMusteri.SelectedIndex < 0 || cmbMusteri.SelectedValue == null)
             {
-                MessageBox.Show("Müşteri ID sayı olmalıdır.");
+                MessageBox.Show("Müşteri seçiniz.");
                 return false;
             }
+            musteriID = Convert.ToInt32(cmbMusteri.SelectedValue);
 
-            if (!int.TryParse(txtKitapID.Text.Trim(), out kitapID))
+            if (cmbKitap.SelectedIndex < 0 || cmbKitap.SelectedValue == null)
             {
-                MessageBox.Show("Kitap ID sayı olmalıdır.");
+                MessageBox.Show("Kitap seçiniz.");
                 return false;
             }
+            kitapID = Convert.ToInt32(cmbKitap.SelectedValue);
 
             if (!int.TryParse(txtAdet.Text.Trim(), out adet))
             {
                 MessageBox.Show("Adet sayı olmalıdır.");
-                return false;
-            }
-
-            if (musteriID <= 0 || kitapID <= 0)
-            {
-                MessageBox.Show("Müşteri ve kitap ID 0'dan büyük olmalıdır.");
                 return false;
             }
 
@@ -180,10 +219,10 @@ namespace KitapciOtomasyon
 
         private void dgvSatislar_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (dgvSatislar.CurrentRow != null)
+            if (dgvSatislar.CurrentRow != null && dgvSatislar.CurrentRow.Cells[0].Value != null)
             {
-                txtMusteriID.Text = Convert.ToString(dgvSatislar.CurrentRow.Cells[1].Value);
-                txtKitapID.Text = Convert.ToString(dgvSatislar.CurrentRow.Cells[2].Value);
+                cmbMusteri.SelectedValue = Convert.ToInt32(dgvSatislar.CurrentRow.Cells[1].Value);
+                cmbKitap.SelectedValue = Convert.ToInt32(dgvSatislar.CurrentRow.Cells[2].Value);
                 txtAdet.Text = Convert.ToString(dgvSatislar.CurrentRow.Cells[3].Value);
 
                 if (dgvSatislar.CurrentRow.Cells[4].Value != null &&

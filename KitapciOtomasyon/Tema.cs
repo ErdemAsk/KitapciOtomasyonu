@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -50,7 +50,7 @@ namespace KitapciOtomasyon
             foreach (Control kontrol in form.Controls)
             {
                 Stille(kontrol);
-                if (kontrol is TextBox)
+                if (kontrol is TextBox || kontrol is ComboBox)
                 {
                     metinVar = true;
                 }
@@ -92,6 +92,19 @@ namespace KitapciOtomasyon
                 txt.BackColor = Color.White;
                 txt.Enter += delegate { txt.BackColor = Color.FromArgb(240, 247, 253); };
                 txt.Leave += delegate { txt.BackColor = Color.White; };
+                return;
+            }
+
+            ComboBox cmb = kontrol as ComboBox;
+            if (cmb != null)
+            {
+                cmb.DropDownStyle = ComboBoxStyle.DropDownList;
+                cmb.FlatStyle = FlatStyle.Standard;
+                cmb.Font = new Font("Segoe UI", 10F);
+                cmb.ForeColor = Color.FromArgb(44, 62, 80);
+                cmb.BackColor = Color.White;
+                cmb.IntegralHeight = false;
+                cmb.DropDownHeight = 200;
                 return;
             }
 
@@ -293,7 +306,7 @@ namespace KitapciOtomasyon
                         izgaraAlt = kontrol.Bottom;
                     }
                 }
-                else if (kontrol is TextBox || kontrol is DateTimePicker || kontrol is Button)
+                else if (kontrol is TextBox || kontrol is ComboBox || kontrol is DateTimePicker || kontrol is Button)
                 {
                     if (kontrol.Top < enUst)
                     {

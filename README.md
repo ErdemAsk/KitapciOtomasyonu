@@ -66,7 +66,7 @@ Detay ekranında bu view'lar `sp_KitapDetayListele` ve `sp_SatisDetayListele` il
 
 Arayüz `KitapciOtomasyon` klasöründe. Visual Studio'da `KitapciOtomasyon.sln` açılıp F5 ile çalıştırılıyor.
 
-Ana ekrandan Kategoriler, Yazarlar, Yayınevleri, Kitaplar, Müşteriler, Satışlar, Raporlar, Detaylar, İstatistik ve İşlem Logları ekranlarına geçiliyor. Tablo ekranlarında ekle, güncelle, sil ve temizle butonları var; satıra tıklayınca bilgiler alttaki kutulara geliyor. Raporlar ekranında üç özel sorgu, Detaylar'da iki view, İstatistik'te özet kartları ve tablolar, İşlem Logları'nda da yapılan işlemlerin listesi var.
+Ana ekrandan Kategoriler, Yazarlar, Yayınevleri, Kitaplar, Müşteriler, Satışlar, Raporlar, Detaylar, İstatistik ve İşlem Logları ekranlarına geçiliyor. Tablo ekranlarında ekle, güncelle, sil ve temizle butonları var; satıra tıklayınca bilgiler alttaki kutulara geliyor. Kitaplar ve Satışlar ekranlarında kategori, yazar, yayınevi, müşteri ve kitap ID yazmak yerine açılır listeden seçiliyor. Raporlar ekranında üç özel sorgu, Detaylar'da iki view, İstatistik'te özet kartları ve tablolar, İşlem Logları'nda da yapılan işlemlerin listesi var.
 
 Bağlantı cümlesi `App.config` içinde. `DbHelper.cs`'de bütün komutlar `CommandType.StoredProcedure` ile çağrılıyor. Renkler ve buton görünümleri için `Tema.cs` var.
 
