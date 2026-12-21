@@ -187,7 +187,9 @@ namespace KitapciOtomasyon
             {
                 Graphics g = e.Graphics;
                 g.SmoothingMode = SmoothingMode.AntiAlias;
-                Rectangle alan = new Rectangle(0, 0, btn.Width - 1, btn.Height - 1);
+                int yukseklik = btn.Height - 4;
+                Rectangle golgeAlan = new Rectangle(0, 3, btn.Width - 1, yukseklik);
+                Rectangle alan = new Rectangle(0, 0, btn.Width - 1, yukseklik);
 
                 Color zemin = Color.White;
                 if (basili)
@@ -197,6 +199,12 @@ namespace KitapciOtomasyon
                 else if (uzerinde)
                 {
                     zemin = Color.FromArgb(244, 249, 253);
+                }
+
+                using (GraphicsPath golgeYol = YolOlustur(golgeAlan, 10))
+                using (SolidBrush golgeFirca = new SolidBrush(Color.FromArgb(228, 233, 240)))
+                {
+                    g.FillPath(golgeFirca, golgeYol);
                 }
 
                 using (GraphicsPath yol = YolOlustur(alan, 10))
@@ -211,7 +219,7 @@ namespace KitapciOtomasyon
                     g.SetClip(yol);
                     using (SolidBrush firca = new SolidBrush(bilgi.Vurgu))
                     {
-                        g.FillRectangle(firca, 0, 0, 6, btn.Height);
+                        g.FillRectangle(firca, 0, 0, 6, yukseklik);
                     }
                     g.Restore(durum);
 
@@ -222,9 +230,9 @@ namespace KitapciOtomasyon
                     }
                 }
 
-                TextRenderer.DrawText(g, btn.Text, KartBaslikFont, new Rectangle(19, 7, btn.Width - 46, 22), AnaRenk,
+                TextRenderer.DrawText(g, btn.Text, KartBaslikFont, new Rectangle(19, 6, btn.Width - 46, 22), AnaRenk,
                     TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
-                TextRenderer.DrawText(g, bilgi.Aciklama, KartAciklamaFont, new Rectangle(20, 29, btn.Width - 46, 18), GriRenk,
+                TextRenderer.DrawText(g, bilgi.Aciklama, KartAciklamaFont, new Rectangle(20, 27, btn.Width - 46, 18), GriRenk,
                     TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
 
                 // Sağ taraftaki ok işareti
@@ -233,7 +241,7 @@ namespace KitapciOtomasyon
                     kalem.StartCap = LineCap.Round;
                     kalem.EndCap = LineCap.Round;
                     int ox = btn.Width - 18;
-                    int oy = btn.Height / 2;
+                    int oy = yukseklik / 2;
                     g.DrawLines(kalem, new Point[] { new Point(ox - 3, oy - 5), new Point(ox + 2, oy), new Point(ox - 3, oy + 5) });
                 }
             };
@@ -242,12 +250,13 @@ namespace KitapciOtomasyon
         // İstatistik kartlarının soluna renkli şerit ekler
         private static void KartPaneliStille(Panel pnl)
         {
+            // Kartların solundaki şeritler için mavi tonları
             Color[] renkler =
             {
+                Color.FromArgb(31, 78, 121),
+                Color.FromArgb(40, 116, 166),
                 Color.FromArgb(46, 134, 193),
-                Color.FromArgb(22, 160, 133),
-                Color.FromArgb(230, 126, 34),
-                Color.FromArgb(39, 174, 96)
+                Color.FromArgb(52, 152, 219)
             };
 
             int sira = 0;

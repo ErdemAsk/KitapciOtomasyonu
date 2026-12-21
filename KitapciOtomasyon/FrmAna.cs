@@ -11,22 +11,19 @@ namespace KitapciOtomasyon
             InitializeComponent();
             Tema.Uygula(this);
 
-            Color tanimRenk = Color.FromArgb(46, 134, 193);
-            Color kayitRenk = Color.FromArgb(22, 160, 133);
-            Color raporRenk = Color.FromArgb(142, 68, 173);
-            Color logRenk = Color.FromArgb(230, 126, 34);
+            Color anaVurgu = Color.FromArgb(46, 134, 193);
             Color cikisRenk = Color.FromArgb(192, 57, 43);
 
-            Tema.KartButon(btnKategoriler, "Kategori kayıtları", tanimRenk);
-            Tema.KartButon(btnYazarlar, "Yazar kayıtları", tanimRenk);
-            Tema.KartButon(btnYayinevleri, "Yayınevi kayıtları", tanimRenk);
-            Tema.KartButon(btnKitaplar, "Kitap, fiyat ve stok", kayitRenk);
-            Tema.KartButon(btnMusteriler, "Müşteri kayıtları", kayitRenk);
-            Tema.KartButon(btnSatislar, "Satış işlemleri", kayitRenk);
-            Tema.KartButon(btnRaporlar, "Özel sorgular", raporRenk);
-            Tema.KartButon(btnDetaylar, "View listeleri", raporRenk);
-            Tema.KartButon(btnIstatistik, "Özet bilgiler", raporRenk);
-            Tema.KartButon(btnIslemLoglari, "Son yapılan işlemler", logRenk);
+            Tema.KartButon(btnKategoriler, "Kategori kayıtları", anaVurgu);
+            Tema.KartButon(btnYazarlar, "Yazar kayıtları", anaVurgu);
+            Tema.KartButon(btnYayinevleri, "Yayınevi kayıtları", anaVurgu);
+            Tema.KartButon(btnKitaplar, "Kitap, fiyat ve stok", anaVurgu);
+            Tema.KartButon(btnMusteriler, "Müşteri kayıtları", anaVurgu);
+            Tema.KartButon(btnSatislar, "Satış işlemleri", anaVurgu);
+            Tema.KartButon(btnRaporlar, "Özel sorgular", anaVurgu);
+            Tema.KartButon(btnDetaylar, "View listeleri", anaVurgu);
+            Tema.KartButon(btnIstatistik, "Özet bilgiler", anaVurgu);
+            Tema.KartButon(btnIslemLoglari, "Son yapılan işlemler", anaVurgu);
             Tema.KartButon(btnCikis, "Uygulamadan çık", cikisRenk);
 
             // Açılışta ilk kartın odak çerçevesiyle öne çıkmaması için
