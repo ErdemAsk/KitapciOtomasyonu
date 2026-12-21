@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
 
@@ -6,6 +7,8 @@ namespace KitapciOtomasyon
 {
     public partial class FrmMusteriler : Form
     {
+        private DataTable musteriTablosu;
+
         public FrmMusteriler()
         {
             InitializeComponent();
@@ -21,12 +24,45 @@ namespace KitapciOtomasyon
         {
             try
             {
-                dgvMusteriler.DataSource = DbHelper.Listele("sp_Musteri_Select");
+                musteriTablosu = DbHelper.Listele("sp_Musteri_Select");
+                txtAra.Clear();
+                Filtrele();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Kayıtlar getirilemedi: " + ex.Message);
             }
+        }
+
+        private void Filtrele()
+        {
+            if (musteriTablosu == null)
+            {
+                return;
+            }
+
+            string aranan = txtAra.Text.Trim();
+            if (aranan == "")
+            {
+                dgvMusteriler.DataSource = musteriTablosu;
+                return;
+            }
+
+            DataTable sonuc = musteriTablosu.Clone();
+            foreach (DataRow satir in musteriTablosu.Rows)
+            {
+                string adSoyad = Convert.ToString(satir[1]) + " " + Convert.ToString(satir[2]);
+                if (adSoyad.IndexOf(aranan, StringComparison.CurrentCultureIgnoreCase) >= 0)
+                {
+                    sonuc.ImportRow(satir);
+                }
+            }
+            dgvMusteriler.DataSource = sonuc;
+        }
+
+        private void txtAra_TextChanged(object sender, EventArgs e)
+        {
+            Filtrele();
         }
 
         private void Temizle()

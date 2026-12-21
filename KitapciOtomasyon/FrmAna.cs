@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -27,7 +28,27 @@ namespace KitapciOtomasyon
             Tema.KartButon(btnCikis, "Uygulamadan çık", cikisRenk);
 
             // Açılışta ilk kartın odak çerçevesiyle öne çıkmaması için
-            Shown += delegate { this.ActiveControl = null; };
+            Shown += delegate { this.ActiveControl = null; OzetYukle(); };
+        }
+
+        private void OzetYukle()
+        {
+            try
+            {
+                DataTable tablo = DbHelper.Listele("sp_GenelOzet");
+                if (tablo.Rows.Count > 0)
+                {
+                    DataRow satir = tablo.Rows[0];
+                    lblOzet.Text = Convert.ToInt32(satir[0]) + " Kitap   ·   " +
+                                   Convert.ToInt32(satir[1]) + " Stok   ·   " +
+                                   Convert.ToInt32(satir[2]) + " Satış   ·   " +
+                                   Convert.ToDecimal(satir[3]).ToString("N2") + " TL";
+                }
+            }
+            catch
+            {
+                lblOzet.Text = "Özet bilgiler alınamadı.";
+            }
         }
 
         private void btnKategoriler_Click(object sender, EventArgs e)

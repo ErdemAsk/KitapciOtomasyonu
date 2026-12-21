@@ -7,6 +7,8 @@ namespace KitapciOtomasyon
 {
     public partial class FrmKitaplar : Form
     {
+        private DataTable kitapTablosu;
+
         public FrmKitaplar()
         {
             InitializeComponent();
@@ -69,12 +71,45 @@ namespace KitapciOtomasyon
         {
             try
             {
-                dgvKitaplar.DataSource = DbHelper.Listele("sp_Kitap_Select");
+                kitapTablosu = DbHelper.Listele("sp_Kitap_Select");
+                txtAra.Clear();
+                Filtrele();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Kayıtlar getirilemedi: " + ex.Message);
             }
+        }
+
+        private void Filtrele()
+        {
+            if (kitapTablosu == null)
+            {
+                return;
+            }
+
+            string aranan = txtAra.Text.Trim();
+            if (aranan == "")
+            {
+                dgvKitaplar.DataSource = kitapTablosu;
+                return;
+            }
+
+            DataTable sonuc = kitapTablosu.Clone();
+            foreach (DataRow satir in kitapTablosu.Rows)
+            {
+                string kitapAdi = Convert.ToString(satir[1]);
+                if (kitapAdi.IndexOf(aranan, StringComparison.CurrentCultureIgnoreCase) >= 0)
+                {
+                    sonuc.ImportRow(satir);
+                }
+            }
+            dgvKitaplar.DataSource = sonuc;
+        }
+
+        private void txtAra_TextChanged(object sender, EventArgs e)
+        {
+            Filtrele();
         }
 
         private void Temizle()
