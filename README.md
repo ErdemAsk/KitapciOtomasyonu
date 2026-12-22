@@ -124,7 +124,7 @@ Satış eklerken stok yetersizse veya adet 0 ya da negatifse işlemi stored proc
 2. `KitapciOtomasyon/App.config` içindeki `Data Source=.` kısmını kendi SQL Server adına göre değiştir (yerel kurulumda `.` yeterli).
 3. `KitapciOtomasyon/KitapciOtomasyon.sln` dosyasını Visual Studio ile açıp F5 ile çalıştır.
 
-Örnek verilerde 4 kategori, 4 yazar, 3 yayınevi, 6 kitap, 4 müşteri ve 7 satış kaydı var. İşlem logları tablolarda ekleme, güncelleme veya silme yapıldıkça otomatik oluşuyor.
+Örnek verilerde 6 kategori, 6 yazar, 4 yayınevi, 6 kitap, 6 müşteri ve 7 satış kaydı var. İşlem logları tablolarda ekleme, güncelleme veya silme yapıldıkça otomatik oluşuyor.
 
 ## Dosyalar
 

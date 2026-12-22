@@ -5,18 +5,23 @@ INSERT INTO Kategoriler (KategoriAdi) VALUES
 (N'Roman'),
 (N'Tarih'),
 (N'Bilim Kurgu'),
-(N'Öykü');
+(N'Öykü'),
+(N'Polisiye'),
+(N'Bilim');
 
 INSERT INTO Yazarlar (Ad, Soyad) VALUES
 (N'Sabahattin', N'Ali'),
 (N'Orhan', N'Pamuk'),
 (N'George', N'Orwell'),
-(N'Yuval Noah', N'Harari');
+(N'Yuval Noah', N'Harari'),
+(N'Franz', N'Kafka'),
+(N'Fyodor', N'Dostoyevski');
 
 INSERT INTO Yayinevleri (YayineviAdi) VALUES
 (N'Yapı Kredi Yayınları'),
 (N'Can Yayınları'),
-(N'Kolektif Kitap');
+(N'Kolektif Kitap'),
+(N'İletişim Yayınları');
 
 INSERT INTO Kitaplar (KitapAdi, Fiyat, StokAdedi, KategoriID, YazarID, YayineviID) VALUES
 (N'Kürk Mantolu Madonna', 85.00, 20, 1, 1, 1),
@@ -30,7 +35,9 @@ INSERT INTO Musteriler (Ad, Soyad) VALUES
 (N'Ahmet', N'Yılmaz'),
 (N'Ayşe', N'Demir'),
 (N'Mehmet', N'Kaya'),
-(N'Zeynep', N'Çelik');
+(N'Zeynep', N'Çelik'),
+(N'Elif', N'Şahin'),
+(N'Burak', N'Yıldız');
 
 INSERT INTO Satislar (MusteriID, KitapID, Adet, Tarih) VALUES
 (1, 1, 2, '2026-11-05'),
