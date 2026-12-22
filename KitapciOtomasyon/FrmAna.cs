@@ -54,60 +54,70 @@ namespace KitapciOtomasyon
         {
             FrmKategoriler form = new FrmKategoriler();
             form.ShowDialog();
+            OzetYukle();
         }
 
         private void btnYazarlar_Click(object sender, EventArgs e)
         {
             FrmYazarlar form = new FrmYazarlar();
             form.ShowDialog();
+            OzetYukle();
         }
 
         private void btnYayinevleri_Click(object sender, EventArgs e)
         {
             FrmYayinevleri form = new FrmYayinevleri();
             form.ShowDialog();
+            OzetYukle();
         }
 
         private void btnKitaplar_Click(object sender, EventArgs e)
         {
             FrmKitaplar form = new FrmKitaplar();
             form.ShowDialog();
+            OzetYukle();
         }
 
         private void btnMusteriler_Click(object sender, EventArgs e)
         {
             FrmMusteriler form = new FrmMusteriler();
             form.ShowDialog();
+            OzetYukle();
         }
 
         private void btnSatislar_Click(object sender, EventArgs e)
         {
             FrmSatislar form = new FrmSatislar();
             form.ShowDialog();
+            OzetYukle();
         }
 
         private void btnRaporlar_Click(object sender, EventArgs e)
         {
             FrmRaporlar form = new FrmRaporlar();
             form.ShowDialog();
+            OzetYukle();
         }
 
         private void btnDetaylar_Click(object sender, EventArgs e)
         {
             FrmDetaylar form = new FrmDetaylar();
             form.ShowDialog();
+            OzetYukle();
         }
 
         private void btnIstatistik_Click(object sender, EventArgs e)
         {
             FrmIstatistik form = new FrmIstatistik();
             form.ShowDialog();
+            OzetYukle();
         }
 
         private void btnIslemLoglari_Click(object sender, EventArgs e)
         {
             FrmIslemLoglari form = new FrmIslemLoglari();
             form.ShowDialog();
+            OzetYukle();
         }
 
         private void btnCikis_Click(object sender, EventArgs e)
