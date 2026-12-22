@@ -1,6 +1,6 @@
 # Kitapçı Otomasyonu (VTYS Final Projesi)
 
-Erdem Aşık - 2512503056
+Erdem Aşık
 
 VTYS final projesi için Kitapçı veritabanını ve C# WinForms arayüzünü hazırladım. Veritabanı tarafı SQL Server'da, arayüz Visual Studio'da C# ile yapıldı.
 
