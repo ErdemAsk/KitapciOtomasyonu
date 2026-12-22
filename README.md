@@ -6,6 +6,10 @@ VTYS final projesi için Kitapçı veritabanını ve C# WinForms arayüzünü ha
 
 Veritabanında 7 tablo var: Kategoriler, Yazarlar, Yayinevleri, Kitaplar, Musteriler, Satislar ve IslemLoglari. Uygulamadaki ekleme, silme, güncelleme ve listeleme işlemlerinin hepsi stored procedure'ler üzerinden yapılıyor; kodun içinde SQL sorgusu yazmadım.
 
+## Hızlı Özet
+
+7 tablo (11 FK) · 33 SP · 9 trigger · 3 index · 2 view · 11 ekran
+
 ## ER Diyagramı
 
 ![ER Diyagramı](gorseller/kitapci_diyagram.png)
@@ -36,6 +40,12 @@ Her tablo için listeleme, ekleme, güncelleme ve silme procedure'ü var (Katego
 - `sp_EnPahaliKitabiGetir` - en pahalı kitabı getirir
 - `sp_EnCokSatanKitabiGetir` - en çok satan kitabı getirir
 - `sp_EnCokKitapAlanMusteriyiGetir` - en çok kitap alan müşteriyi getirir
+
+```sql
+EXEC sp_EnPahaliKitabiGetir;           -- Sapiens, 150,00 TL
+EXEC sp_EnCokSatanKitabiGetir;          -- 1984, 3 adet
+EXEC sp_EnCokKitapAlanMusteriyiGetir;   -- Ahmet Yılmaz, 4 adet
+```
 
 İstatistik için:
 
