@@ -85,7 +85,6 @@
             this.pnlUst.Controls.Add(this.lblAltBaslik);
             this.pnlUst.Controls.Add(this.pnlCizgi);
 
-            // 1. satir
             this.btnKategoriler.Location = new System.Drawing.Point(28, 160);
             this.btnKategoriler.Name = "btnKategoriler";
             this.btnKategoriler.Size = new System.Drawing.Size(160, 56);
@@ -110,7 +109,6 @@
             this.btnYayinevleri.UseVisualStyleBackColor = true;
             this.btnYayinevleri.Click += new System.EventHandler(this.btnYayinevleri_Click);
 
-            // 2. satir
             this.btnKitaplar.Location = new System.Drawing.Point(28, 226);
             this.btnKitaplar.Name = "btnKitaplar";
             this.btnKitaplar.Size = new System.Drawing.Size(160, 56);
@@ -135,7 +133,6 @@
             this.btnSatislar.UseVisualStyleBackColor = true;
             this.btnSatislar.Click += new System.EventHandler(this.btnSatislar_Click);
 
-            // 3. satir
             this.btnRaporlar.Location = new System.Drawing.Point(28, 292);
             this.btnRaporlar.Name = "btnRaporlar";
             this.btnRaporlar.Size = new System.Drawing.Size(160, 56);
@@ -160,7 +157,6 @@
             this.btnIstatistik.UseVisualStyleBackColor = true;
             this.btnIstatistik.Click += new System.EventHandler(this.btnIstatistik_Click);
 
-            // 4. satir
             this.btnIslemLoglari.Location = new System.Drawing.Point(28, 358);
             this.btnIslemLoglari.Name = "btnIslemLoglari";
             this.btnIslemLoglari.Size = new System.Drawing.Size(250, 56);

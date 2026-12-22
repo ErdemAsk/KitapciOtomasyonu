@@ -5,7 +5,6 @@ using System.Windows.Forms;
 
 namespace KitapciOtomasyon
 {
-    // Tum formlarda ortak kullanilan renk ve gorunum ayarlari
     public static class Tema
     {
         public static readonly Color AnaRenk = Color.FromArgb(31, 78, 121);
@@ -29,7 +28,6 @@ namespace KitapciOtomasyon
         {
             form.BackColor = ZeminRenk;
 
-            // Pencere simgesi olarak uygulamanın kendi ikonunu kullan
             try
             {
                 if (uygulamaIkonu == null)
@@ -60,7 +58,6 @@ namespace KitapciOtomasyon
                 }
             }
 
-            // Tablo ve form alanı birlikte olan ekranlarda alt kısmı beyaz kart içine al
             if (metinVar && gridVar)
             {
                 FormKartiEkle(form);
@@ -147,7 +144,6 @@ namespace KitapciOtomasyon
             }
         }
 
-        // Ana ekranın üst başlığına yumuşak geçişli lacivert zemin çizer
         private static void UstPanelBoyama(object sender, PaintEventArgs e)
         {
             Control panel = (Control)sender;
@@ -163,7 +159,6 @@ namespace KitapciOtomasyon
                 e.Graphics.FillRectangle(firca, alan);
             }
 
-            // Başlık zeminine derinlik veren yumuşak daireler
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             using (SolidBrush firca = new SolidBrush(Color.FromArgb(16, 255, 255, 255)))
             {
@@ -173,7 +168,6 @@ namespace KitapciOtomasyon
             }
         }
 
-        // Ana ekrandaki butonları açıklamalı kart görünümüne çevirir
         public static void KartButon(Button btn, string aciklama, Color vurgu)
         {
             KartBilgi bilgi = new KartBilgi { Aciklama = aciklama, Vurgu = vurgu };
@@ -227,7 +221,6 @@ namespace KitapciOtomasyon
                         g.FillPath(firca, yol);
                     }
 
-                    // Sol taraftaki renk şeridi
                     GraphicsState durum = g.Save();
                     g.SetClip(yol);
                     using (SolidBrush firca = new SolidBrush(bilgi.Vurgu))
@@ -248,7 +241,6 @@ namespace KitapciOtomasyon
                 TextRenderer.DrawText(g, bilgi.Aciklama, KartAciklamaFont, new Rectangle(20, 27, btn.Width - 46, 18), GriRenk,
                     TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
 
-                // Sağ taraftaki ok işareti
                 using (Pen kalem = new Pen((uzerinde || btn.Focused) ? bilgi.Vurgu : Color.FromArgb(185, 195, 207), 1.6f))
                 {
                     kalem.StartCap = LineCap.Round;
@@ -260,10 +252,8 @@ namespace KitapciOtomasyon
             };
         }
 
-        // İstatistik kartlarının soluna renkli şerit ekler
         private static void KartPaneliStille(Panel pnl)
         {
-            // Kartların solundaki şeritler için mavi tonları
             Color[] renkler =
             {
                 Color.FromArgb(31, 78, 121),
@@ -290,7 +280,6 @@ namespace KitapciOtomasyon
             };
         }
 
-        // Tablo ekranlarında form alanlarının arkasına beyaz kart çizer
         private static void FormKartiEkle(Form form)
         {
             int enUst = int.MaxValue;
@@ -405,7 +394,6 @@ namespace KitapciOtomasyon
                 SelectionForeColor = Color.FromArgb(31, 58, 95)
             };
 
-            // Fareyle satır üzerine gelince satırı hafifçe belirginleştir
             dgv.CellMouseEnter += delegate(object sender, DataGridViewCellEventArgs e)
             {
                 if (e.RowIndex >= 0)
@@ -459,7 +447,6 @@ namespace KitapciOtomasyon
             Yuvarlat(btn, btn.Height >= 42 ? 10 : 8);
         }
 
-        // Kontrolun koselerini yuvarlatir
         public static void Yuvarlat(Control kontrol, int cap)
         {
             if (kontrol.Width <= 0 || kontrol.Height <= 0)

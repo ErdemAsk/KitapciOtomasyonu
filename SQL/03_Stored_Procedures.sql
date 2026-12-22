@@ -1,7 +1,6 @@
 ﻿USE KitapciDB;
 GO
 
--- Kategoriler
 CREATE PROCEDURE sp_Kategori_Select
 AS
 BEGIN
@@ -40,7 +39,6 @@ BEGIN
 END;
 GO
 
--- Yazarlar
 CREATE PROCEDURE sp_Yazar_Select
 AS
 BEGIN
@@ -83,7 +81,6 @@ BEGIN
 END;
 GO
 
--- Yayinevleri
 CREATE PROCEDURE sp_Yayinevi_Select
 AS
 BEGIN
@@ -122,7 +119,6 @@ BEGIN
 END;
 GO
 
--- Kitaplar
 CREATE PROCEDURE sp_Kitap_Select
 AS
 BEGIN
@@ -181,7 +177,6 @@ BEGIN
 END;
 GO
 
--- Musteriler
 CREATE PROCEDURE sp_Musteri_Select
 AS
 BEGIN
@@ -224,7 +219,6 @@ BEGIN
 END;
 GO
 
--- Satislar
 CREATE PROCEDURE sp_Satis_Select
 AS
 BEGIN
@@ -323,8 +317,6 @@ BEGIN
 END;
 GO
 
--- Özel Sorgular
--- En pahalı kitabı getirir
 CREATE PROCEDURE sp_EnPahaliKitabiGetir
 AS
 BEGIN
@@ -336,7 +328,6 @@ BEGIN
 END;
 GO
 
--- En çok kitap alan müşteriyi getirir
 CREATE PROCEDURE sp_EnCokKitapAlanMusteriyiGetir
 AS
 BEGIN
@@ -351,7 +342,6 @@ BEGIN
 END;
 GO
 
--- En çok satan kitabı getirir
 CREATE PROCEDURE sp_EnCokSatanKitabiGetir
 AS
 BEGIN

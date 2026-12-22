@@ -23,7 +23,6 @@ namespace KitapciOtomasyon
                 dgvLoglar.DataSource = DbHelper.Listele("sp_IslemLoglariListele");
                 dgvLoglar.ClearSelection();
 
-                // Aciklama sutununa daha fazla yer ver
                 float[] agirliklar = { 85, 125, 110, 95, 270, 130 };
                 for (int i = 0; i < agirliklar.Length && i < dgvLoglar.Columns.Count; i++)
                 {

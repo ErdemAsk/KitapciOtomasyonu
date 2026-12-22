@@ -27,7 +27,6 @@ namespace KitapciOtomasyon
             Tema.KartButon(btnIslemLoglari, "Son yapılan işlemler", anaVurgu);
             Tema.KartButon(btnCikis, "Uygulamadan çık", cikisRenk);
 
-            // Açılışta ilk kartın odak çerçevesiyle öne çıkmaması için
             Shown += delegate { this.ActiveControl = null; OzetYukle(); };
         }
 

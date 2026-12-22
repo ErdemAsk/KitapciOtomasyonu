@@ -40,7 +40,6 @@ namespace KitapciOtomasyon
             }
         }
 
-        // Listeleme procedure'ünden gelen ID ve ad bilgisini ComboBox için hazırlar
         private static DataTable SecimTablosu(DataTable kaynak, bool soyadEkle)
         {
             DataTable tablo = new DataTable();

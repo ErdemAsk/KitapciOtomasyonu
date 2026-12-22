@@ -1,7 +1,6 @@
 ﻿USE KitapciDB;
 GO
 
--- Kitaplari kategori, yazar ve yayinevi bilgileriyle birlikte gosteren view
 CREATE VIEW vw_KitapDetay
 AS
 SELECT k.KitapID,
@@ -17,7 +16,6 @@ INNER JOIN Yazarlar y ON k.YazarID = y.YazarID
 INNER JOIN Yayinevleri ye ON k.YayineviID = ye.YayineviID;
 GO
 
--- Satislari musteri, kitap ve tutar bilgileriyle birlikte gosteren view
 CREATE VIEW vw_SatisDetay
 AS
 SELECT s.SatisID,
@@ -31,7 +29,6 @@ INNER JOIN Musteriler m ON s.MusteriID = m.MusteriID
 INNER JOIN Kitaplar k ON s.KitapID = k.KitapID;
 GO
 
--- View'lardan detay listelerini getiren stored procedure'ler
 CREATE PROCEDURE sp_KitapDetayListele
 AS
 BEGIN

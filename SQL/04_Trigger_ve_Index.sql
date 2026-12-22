@@ -1,7 +1,6 @@
 ﻿USE KitapciDB;
 GO
 
--- Satış eklenince kitabın stoğunu düşürür
 CREATE TRIGGER trg_SatisEkle_StokDusur
 ON Satislar
 AFTER INSERT
@@ -18,7 +17,6 @@ BEGIN
 END;
 GO
 
--- Satış silinince kitabın stoğunu geri ekler
 CREATE TRIGGER trg_SatisSil_StokGeriEkle
 ON Satislar
 AFTER DELETE
@@ -35,7 +33,6 @@ BEGIN
 END;
 GO
 
--- Satış güncellenince eski adedi geri ekleyip yeni adedi düşer
 CREATE TRIGGER trg_SatisGuncelle_StokDuzelt
 ON Satislar
 AFTER UPDATE
@@ -61,7 +58,6 @@ BEGIN
 END;
 GO
 
--- Arama ve sorgular için index'ler
 CREATE INDEX IX_Kitaplar_KitapAdi ON Kitaplar (KitapAdi);
 GO
 

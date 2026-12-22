@@ -40,7 +40,6 @@ namespace KitapciOtomasyon
             ((System.ComponentModel.ISupportInitialize)(this.dgvEnCokSatan)).BeginInit();
             this.SuspendLayout();
 
-            // 1. kart
             this.pnlKart1.BackColor = System.Drawing.Color.White;
             this.pnlKart1.Location = new System.Drawing.Point(12, 12);
             this.pnlKart1.Name = "pnlKart1";
@@ -68,7 +67,6 @@ namespace KitapciOtomasyon
             this.pnlKart1.Controls.Add(this.lblKitapBaslik);
             this.pnlKart1.Controls.Add(this.lblKitapDeger);
 
-            // 2. kart
             this.pnlKart2.BackColor = System.Drawing.Color.White;
             this.pnlKart2.Location = new System.Drawing.Point(210, 12);
             this.pnlKart2.Name = "pnlKart2";
@@ -96,7 +94,6 @@ namespace KitapciOtomasyon
             this.pnlKart2.Controls.Add(this.lblStokBaslik);
             this.pnlKart2.Controls.Add(this.lblStokDeger);
 
-            // 3. kart
             this.pnlKart3.BackColor = System.Drawing.Color.White;
             this.pnlKart3.Location = new System.Drawing.Point(408, 12);
             this.pnlKart3.Name = "pnlKart3";
@@ -124,7 +121,6 @@ namespace KitapciOtomasyon
             this.pnlKart3.Controls.Add(this.lblSatisBaslik);
             this.pnlKart3.Controls.Add(this.lblSatisDeger);
 
-            // 4. kart
             this.pnlKart4.BackColor = System.Drawing.Color.White;
             this.pnlKart4.Location = new System.Drawing.Point(606, 12);
             this.pnlKart4.Name = "pnlKart4";
@@ -152,7 +148,6 @@ namespace KitapciOtomasyon
             this.pnlKart4.Controls.Add(this.lblCiroBaslik);
             this.pnlKart4.Controls.Add(this.lblCiroDeger);
 
-            // Kategori özeti
             this.lblKategori.AutoSize = true;
             this.lblKategori.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblKategori.Location = new System.Drawing.Point(12, 104);
@@ -173,7 +168,6 @@ namespace KitapciOtomasyon
             this.dgvKategori.Size = new System.Drawing.Size(816, 170);
             this.dgvKategori.TabIndex = 5;
 
-            // En çok satan kitaplar
             this.lblEnCokSatan.AutoSize = true;
             this.lblEnCokSatan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblEnCokSatan.Location = new System.Drawing.Point(12, 306);

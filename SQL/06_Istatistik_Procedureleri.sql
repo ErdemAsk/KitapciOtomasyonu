@@ -1,7 +1,6 @@
 ﻿USE KitapciDB;
 GO
 
--- Genel özet bilgilerini getirir (tek satır)
 CREATE PROCEDURE sp_GenelOzet
 AS
 BEGIN
@@ -14,7 +13,6 @@ BEGIN
 END;
 GO
 
--- Kategori bazında satış adedi ve ciro getirir
 CREATE PROCEDURE sp_KategoriSatisOzeti
 AS
 BEGIN
@@ -29,7 +27,6 @@ BEGIN
 END;
 GO
 
--- En çok satan 3 kitabı getirir
 CREATE PROCEDURE sp_EnCokSatanKitaplar
 AS
 BEGIN

@@ -4,14 +4,12 @@ GO
 USE KitapciDB;
 GO
 
--- Kategoriler tablosu
 CREATE TABLE Kategoriler (
     KategoriID INT IDENTITY(1,1) PRIMARY KEY,
     KategoriAdi NVARCHAR(100) NOT NULL
 );
 GO
 
--- Yazarlar tablosu
 CREATE TABLE Yazarlar (
     YazarID INT IDENTITY(1,1) PRIMARY KEY,
     Ad NVARCHAR(100) NOT NULL,
@@ -19,14 +17,12 @@ CREATE TABLE Yazarlar (
 );
 GO
 
--- Yayinevleri tablosu
 CREATE TABLE Yayinevleri (
     YayineviID INT IDENTITY(1,1) PRIMARY KEY,
     YayineviAdi NVARCHAR(200) NOT NULL
 );
 GO
 
--- Kitaplar tablosu
 CREATE TABLE Kitaplar (
     KitapID INT IDENTITY(1,1) PRIMARY KEY,
     KitapAdi NVARCHAR(200) NOT NULL,
@@ -41,7 +37,6 @@ CREATE TABLE Kitaplar (
 );
 GO
 
--- Musteriler tablosu
 CREATE TABLE Musteriler (
     MusteriID INT IDENTITY(1,1) PRIMARY KEY,
     Ad NVARCHAR(100) NOT NULL,
@@ -49,7 +44,6 @@ CREATE TABLE Musteriler (
 );
 GO
 
--- Satislar tablosu
 CREATE TABLE Satislar (
     SatisID INT IDENTITY(1,1) PRIMARY KEY,
     MusteriID INT NOT NULL,
@@ -61,9 +55,6 @@ CREATE TABLE Satislar (
 );
 GO
 
--- IslemLoglari tablosu (tablolardaki degisikliklerin kaydi)
--- Ilgili kaydin ID'si hem KayitID sutununda tutulur hem de ilgili tablonun FK sutununda.
--- Kayit silinince FK NULL olur (ON DELETE SET NULL), log satiri silinmez.
 CREATE TABLE IslemLoglari (
     LogID INT IDENTITY(1,1) PRIMARY KEY,
     IslemTuru NVARCHAR(20) NOT NULL,

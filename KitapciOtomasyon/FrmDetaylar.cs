@@ -23,7 +23,6 @@ namespace KitapciOtomasyon
                 dgvKitaplarDetay.DataSource = DbHelper.Listele("sp_KitapDetayListele");
                 dgvSatislarDetay.DataSource = DbHelper.Listele("sp_SatisDetayListele");
 
-                // Uzun metin sutunlarina daha fazla yer ver
                 float[] kitapAgirliklari = { 55, 230, 120, 170, 210, 90, 70 };
                 float[] satisAgirliklari = { 60, 185, 265, 80, 120, 110 };
                 AgirlikUygula(dgvKitaplarDetay, kitapAgirliklari);

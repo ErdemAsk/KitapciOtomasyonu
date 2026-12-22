@@ -1,9 +1,6 @@
 ﻿USE KitapciDB;
 GO
 
--- Tablolardaki ekleme, guncelleme ve silme islemlerini IslemLoglari tablosuna kaydeden trigger'lar
--- Her log satiri ilgili tablonun FK sutununu da doldurur.
--- Silme logunda kayit artik olmadigi icin FK sutunu NULL yazilir; KayitID yine eski ID'yi tutar.
 
 IF OBJECT_ID(N'trg_Kategori_Log', N'TR') IS NOT NULL DROP TRIGGER trg_Kategori_Log;
 GO
@@ -169,7 +166,6 @@ BEGIN
 END;
 GO
 
--- Log kayitlarini en yeniden eskiye listeler
 IF OBJECT_ID(N'sp_IslemLoglariListele', N'P') IS NOT NULL DROP PROCEDURE sp_IslemLoglariListele;
 GO
 CREATE PROCEDURE sp_IslemLoglariListele
